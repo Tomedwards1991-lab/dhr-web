@@ -1,25 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import './App.scss';
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import React, { Component } from "react";
+import {Dashboard} from "./components/Dashboard/Dashboard";
+import {DataSets} from "./components/DataSets/DataSets";
+import {NoMatch} from "./components/Errors/NoMatch";
+import {About} from "./components/About/About";
+import {Groups} from "./components/Groups/Groups";
+import {Organisations} from "./components/Organisations/Organisations";
+import {Layout} from "./components/Layout/Layout";
+import {NavigationBar} from "./components/NavBar/NavigationBar";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+class App extends Component {
+    render() {
+        return (
+            <React.Fragment>
+                <NavigationBar />
+                <Layout>
+                    <Router>
+                        <Switch>
+                            <Route exact path={"/"}  component={Dashboard}/>
+                            <Route
+                                path={"/data-sets"}
+                                component={DataSets}
+                            />
+                            <Route
+                                path={"/organisations"}
+                                component={Organisations}
+                            />
+                            <Route
+                                path={"/groups"}
+                                component={Groups}
+                            />
+                            <Route
+                                path={"/about"}
+                                component={About}
+                            />
+                            <Route
+                                component={NoMatch}
+                            />
+                        </Switch>
+                    </Router>
+                </Layout>
+            </React.Fragment>
+        );
+    }
 }
 
 export default App;
