@@ -1,6 +1,9 @@
 import React from "react";
 import {Nav, Navbar} from "react-bootstrap";
 import styled from "styled-components";
+import {LanguageSelector} from "../LanguageSelector/LanguageSelector";
+
+import {$$} from "../../helpers/translationHelper";
 
 const Styles = styled.div`
     .navbar{
@@ -25,20 +28,21 @@ export const NavigationBar =(props) => {
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="ml-auto">
                         <Nav.Item>
-                            <Nav.Link href="/">Dashboard</Nav.Link>
+                            <Nav.Link href="/">{$$("dashboard")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                            <Nav.Link href="/data-sets">Datasets</Nav.Link>
+                            <Nav.Link href="/data-sets">{$$("datasets")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                            <Nav.Link href="/organisations">Organisations</Nav.Link>
+                            <Nav.Link href="/organisations">{$$("organisations")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                            <Nav.Link href="/groups">Groups</Nav.Link>
+                            <Nav.Link href="/groups">{$$("groups")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                            <Nav.Link href="/about">About</Nav.Link>
+                            <Nav.Link href="/about">{$$("about")}</Nav.Link>
                         </Nav.Item>
+                        <LanguageSelector/>
                     </Nav>
                 </Navbar.Collapse>
             </Navbar>

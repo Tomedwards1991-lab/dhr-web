@@ -9,10 +9,13 @@ import {Groups} from "./components/Groups/Groups";
 import {Organisations} from "./components/Organisations/Organisations";
 import {Layout} from "./components/Layout/Layout";
 import {NavigationBar} from "./components/NavBar/NavigationBar";
+import  'bootstrap/dist/js/bootstrap'
+import  'bootstrap/dist/css/bootstrap.min.css'
 
 
-class App extends Component {
-    render() {
+import {$$} from "./helpers/translationHelper"
+
+function App () {
         return (
             <React.Fragment>
                 <NavigationBar />
@@ -44,7 +47,6 @@ class App extends Component {
                 </Layout>
             </React.Fragment>
         );
-    }
 }
 
 export default App;
