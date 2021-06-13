@@ -9,6 +9,7 @@ import {Groups} from "./components/Groups/Groups";
 import {Organisations} from "./components/Organisations/Organisations";
 import {Layout} from "./components/Layout/Layout";
 import {NavigationBar} from "./components/NavBar/NavigationBar";
+import AuthPage from "./components/Auth/AuthPage"
 import  'bootstrap/dist/js/bootstrap'
 import  'bootstrap/dist/css/bootstrap.min.css'
 
@@ -23,6 +24,12 @@ function App () {
                     <Router>
                         <Switch>
                             <Route exact path={"/"}  component={Dashboard}/>
+
+                            <Route
+                                path={"/login"}
+                                component={AuthPage}
+                            />
+
                             <Route
                                 path={"/data-sets"}
                                 component={DataSets}

@@ -6,5 +6,8 @@
     "datasets": "Datasets",
     "organisations": "Organisations",
     "groups": "Groups",
-    "about": "About"
+    "about": "About",
+    "email": "e-mail",
+    "password": "Password",
+    "login": "Login"
 }
