@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import {$$} from "../../helpers/translationHelper";
+import {$$} from "../../Helpers/translationHelper";
 import styled from "styled-components";
 
 export default function AuthPage() {
@@ -30,7 +30,7 @@ export default function AuthPage() {
 
     function checkEmailIsValid() {
 
-        let re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        let re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
         return re.test(email);
 
@@ -44,8 +44,9 @@ export default function AuthPage() {
 
     return (
         <Styles>
-            <div className="Login">
+            <div className="Login card">
                 <Form onSubmit={handleSubmit}>
+                    <h2 style={{"textAlign" : "center"}}>{$$("login")}</h2>
                     <Form.Group size="lg" controlId="email">
                         <Form.Label>{$$("email")}</Form.Label>
                         <Form.Control

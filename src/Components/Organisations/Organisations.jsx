@@ -1,5 +1,5 @@
 import React from "react";
-import {$$} from "../../helpers/translationHelper";
+import {$$} from "../../Helpers/translationHelper";
 
 export const Organisations = () => {
     return (

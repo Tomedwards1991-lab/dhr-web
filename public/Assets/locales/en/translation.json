@@ -9,5 +9,6 @@
     "about": "About",
     "email": "e-mail",
     "password": "Password",
-    "login": "Login"
+    "login": "Login",
+    "logout": "Logout"
 }
