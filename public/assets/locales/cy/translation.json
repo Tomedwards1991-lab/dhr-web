@@ -6,5 +6,8 @@
   "datasets": "Setiau data",
   "organisations": "sefydliadau",
   "groups": "Grwpiau",
-  "about": "Am"
+  "about": "Am",
+  "email": "e-bost",
+  "password": "Cyfrinair",
+  "login": "Mewngofnodi"
 }
