@@ -1,20 +1,20 @@
 import './App.scss';
 import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
-import React, { Component } from "react";
-import {Dashboard} from "./components/Dashboard/Dashboard";
-import {DataSets} from "./components/DataSets/DataSets";
-import {NoMatch} from "./components/Errors/NoMatch";
-import {About} from "./components/About/About";
-import {Groups} from "./components/Groups/Groups";
-import {Organisations} from "./components/Organisations/Organisations";
-import {Layout} from "./components/Layout/Layout";
-import {NavigationBar} from "./components/NavBar/NavigationBar";
-import AuthPage from "./components/Auth/AuthPage"
+import React from "react";
+import {Dashboard} from "./Components/Dashboard/Dashboard";
+import {DataSets} from "./Components/DataSets/DataSets";
+import {NoMatch} from "./Components/Errors/NoMatch";
+import {About} from "./Components/About/About";
+import {Groups} from "./Components/Groups/Groups";
+import {Organisations} from "./Components/Organisations/Organisations";
+import {Layout} from "./Components/Layout/Layout";
+import {NavigationBar} from "./Components/NavBar/NavigationBar";
+import AuthPage from "./Components/Auth/AuthPage"
 import  'bootstrap/dist/js/bootstrap'
 import  'bootstrap/dist/css/bootstrap.min.css'
+import Footer from "./Components/Footer/Footer";
 
 
-import {$$} from "./helpers/translationHelper"
 
 function App () {
         return (
@@ -51,6 +51,7 @@ function App () {
                             />
                         </Switch>
                     </Router>
+                    <Footer/>
                 </Layout>
             </React.Fragment>
         );

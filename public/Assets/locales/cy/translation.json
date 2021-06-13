@@ -9,5 +9,6 @@
   "about": "Am",
   "email": "e-bost",
   "password": "Cyfrinair",
-  "login": "Mewngofnodi"
+  "login": "Mewngofnodi",
+  "logout": ""
 }

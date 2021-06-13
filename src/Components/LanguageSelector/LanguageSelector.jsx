@@ -1,5 +1,5 @@
 import React from "react";
-import {$$} from "../../helpers/translationHelper";
+import {$$} from "../../Helpers/translationHelper";
 import i18next from "i18next";
 
 export const LanguageSelector = () => {
@@ -17,10 +17,11 @@ export const LanguageSelector = () => {
     ]
 
     return (
-        <div className="dropdown" style={{"paddingRight": "80px", "marginLeft": "20px"}}>
+        <div className="dropdown" style={{ "position": "absolute", "right" : "0px", "top": "30px", "paddingRight": "80px", "marginLeft": "20px"}}>
             <button className="btn btn-secondary dropdown-toggle"
                     type="button"
                     id ="dropdownMenuButton1"
+                    style={{"color": "#000000", "backgroundColor": "#FFFFFF"}}
                     data-bs-toggle = "dropdown"
                     aria-expanded="false">{$$("language")} </button>
             <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
