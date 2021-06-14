@@ -10,5 +10,7 @@
     "email": "e-mail",
     "password": "Password",
     "login": "Login",
-    "logout": "Logout"
+    "logout": "Logout",
+    "tag_cloud": "Tag Cloud",
+    "wsr_statistics": "WSR Statistics"
 }
