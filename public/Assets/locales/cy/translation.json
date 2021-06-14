@@ -10,5 +10,8 @@
   "email": "e-bost",
   "password": "Cyfrinair",
   "login": "Mewngofnodi",
-  "logout": ""
+  "logout": "allgofnodi",
+  "tag_cloud": "Cwmwl Tag",
+  "wsr_statistics": "Ystadegau WSR"
+
 }
