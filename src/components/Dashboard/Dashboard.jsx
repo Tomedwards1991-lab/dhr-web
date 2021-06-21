@@ -1,7 +1,6 @@
 import React from "react";
-import {$$} from "../../Helpers/translationHelper";
 import {DashboardTagCloud} from "../TagCloud/DashboardTagCloud";
-import {DashBoardStatsBox} from "../StatsBox/DashBoardStatsBox";
+import DashBoardStatsBox from "../StatsBox/DashBoardStatsBox";
 
 export const Dashboard = () => {
     return (

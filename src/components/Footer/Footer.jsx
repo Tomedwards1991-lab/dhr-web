@@ -1,8 +1,8 @@
 import React from "react";
 import styled from "styled-components";
 import {LanguageSelector} from "../LanguageSelector/LanguageSelector";
-import CardiffUniLogo from "../../Resources/CardiffUniversityLogo.png"
-import NISBLogo from "../../Resources/NISBLogoWhite.png"
+import CardiffUniLogo from "../../resources/CardiffUniversityLogo.png"
+import NISBLogo from "../../resources/NISBLogoWhite.png"
 
 const Styles = styled.div`
   .footer{
