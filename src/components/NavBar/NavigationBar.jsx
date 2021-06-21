@@ -1,8 +1,8 @@
 import React from "react";
 import {Nav, Navbar} from "react-bootstrap";
 import styled from "styled-components";
-import WSRLogo from "../../Resources/WSRLogo.svg";
-import {$$} from "../../Helpers/translationHelper";
+import WSRLogo from "../../resources/WSRLogo.svg";
+import {$$} from "../../helpers/translationHelper";
 
 const Styles = styled.div`
     .navbar{

@@ -1,5 +1,5 @@
 import { TagCloud } from 'react-tagcloud'
-import {$$} from "../../Helpers/translationHelper";
+import {$$} from "../../helpers/translationHelper";
 
 
 const data = [
