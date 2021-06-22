@@ -2,11 +2,11 @@ import './App.scss';
 import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 import React from "react";
 import {Dashboard} from "./components/Dashboard/Dashboard";
-import {DataSets} from "./components/DataSets/DataSets";
+import DataSets from "./components/DataSets/DataSets";
 import {NoMatch} from "./components/Errors/NoMatch";
 import {About} from "./components/About/About";
-import {Groups} from "./components/Groups/Groups";
-import {Organisations} from "./components/Organisations/Organisations";
+import Groups from "./components/Groups/Groups";
+import Organisations from "./components/Organisations/Organisations";
 import {Layout} from "./components/Layout/Layout";
 import {NavigationBar} from "./components/NavBar/NavigationBar";
 import AuthPage from "./components/Auth/AuthPage"

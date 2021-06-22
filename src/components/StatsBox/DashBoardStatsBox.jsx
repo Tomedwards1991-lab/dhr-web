@@ -20,7 +20,7 @@ class DashBoardStatsBox extends React.Component {
 
         const { t } = this.props;
         return (
-            <div  className="Login card" style={{"width" : "630px", "textAlign": "center", "padding":"20px"}}>
+            <div  className="card" style={{"width" : "630px", "textAlign": "center", "padding":"20px"}}>
                 <h1> {t("wsr_statistics")}</h1>
                 <br/>
                 <div className="row">
