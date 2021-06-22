@@ -12,5 +12,7 @@
     "login": "Login",
     "logout": "Logout",
     "tag_cloud": "Tag Cloud",
-    "wsr_statistics": "WSR Statistics"
+    "wsr_statistics": "WSR Statistics",
+    "title": "Title",
+    "date": "Date"
 }
