@@ -14,5 +14,9 @@
     "tag_cloud": "Tag Cloud",
     "wsr_statistics": "WSR Statistics",
     "title": "Title",
-    "date": "Date"
+    "date": "Date",
+    "no_label": "No Label",
+    "confirm_btn_label": "Confirm",
+    "close_btn_label": "Close",
+    "add_new": "Add new"
 }

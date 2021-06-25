@@ -14,6 +14,9 @@
   "tag_cloud": "Cwmwl Tag",
   "wsr_statistics": "Ystadegau WSR",
   "title": "Teitl",
-  "date": "Dyddiad"
-
+  "date": "Dyddiad",
+  "no_label": "Dim Label",
+  "confirm_btn_label": "Cadarnhau",
+  "close_btn_label": "Caewch",
+  "add_new": "Ychwanegu newydd"
 }
