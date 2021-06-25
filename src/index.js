@@ -7,6 +7,7 @@ import "./i18n/i18n"
 import {Provider} from "react-redux"
 
 import "flag-icon-css/css/flag-icon.min.css"
+import '@fortawesome/fontawesome-free/css/all.css';
 
 import store from "./store";
 

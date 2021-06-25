@@ -2,12 +2,15 @@ import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
+import * as ReactDOM from "react-dom";
+import CenteredModal from "../shared/CenteredModal";
 
 
 
 class Groups extends React.Component {
 
     state = {
+        showAddModal: false
 
     }
 
@@ -15,7 +18,26 @@ class Groups extends React.Component {
 
     }
 
+
+    onShowAddModal = () => {
+        this.setState({
+            showAddModal: true
+        })
+    }
+
+    onHideAddModal = () => {
+        this.setState({
+            showAddModal: false
+        })
+    }
+
+    onConfirmAddModal = () => {
+        alert("boo")
+    }
+
     render() {
+        let domNode = document.getElementById("new-btn")
+
 
         const {t} = this.props;
 
@@ -48,6 +70,20 @@ class Groups extends React.Component {
                     selectableRows
                     selectableRowsComponentProps={{ inkDisabled: true }}
                 />
+
+                {ReactDOM.createPortal(
+                    <div className="blue-button-container" onClick={this.onShowAddModal}>
+                        <i className="add-new-button fa fa-plus"/>
+                    </div>,domNode
+                )}
+
+                <CenteredModal title={t("add_new")}
+                               show={this.state.showAddModal}
+                               onHide={this.onHideAddModal}
+                               onConfirm={this.onConfirmAddModal}
+                >
+
+                </CenteredModal>
 
             </div>
         )
