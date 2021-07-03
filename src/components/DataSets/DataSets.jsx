@@ -11,7 +11,6 @@ class DataSets extends React.Component {
 
     state = {
         showAddModal: false
-
     }
 
     componentDidMount() {

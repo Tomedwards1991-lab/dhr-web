@@ -1,54 +1,48 @@
 import React from "react";
 import {Nav, Navbar} from "react-bootstrap";
-import styled from "styled-components";
 import WSRLogo from "../../resources/WSRLogo.svg";
-import {$$} from "../../helpers/translationHelper";
+import {Routes} from "../../constants/routes";
+import {withRouter} from "react-router-dom";
+import {withTranslation} from "react-i18next";
+import history from '../../helpers/history';
+import {logout} from "../../actions/auth_actions";
 
-const Styles = styled.div`
-    .navbar{
-        background-color: #7D0F06;
-    } 
-  
-      .navbar-brand, .navbar-collapse, .navbar-nav .nav-link {
-        color: #FFF;
-        
-        &:hover{
-          color: #BBB;
-        }
-      }
-`;
 
-export const NavigationBar =(props) => {
-    return (
-        <Styles>
-            <Navbar expand="lg">
-                <Navbar.Brand href="/">
-                    <img width="250px" height="70px" src={WSRLogo} alt="WSR" />
-                </Navbar.Brand>
-                <Navbar.Toggle aria-controls="basic-navbar"/>
-                <Navbar.Collapse id="basic-navbar-nav">
-                    {window.location.pathname !== "/login"  && <Nav className="ml-auto">
-                        <Nav.Item>
-                            <Nav.Link href="/">{$$("dashboard")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <Nav.Link href="/data-sets">{$$("datasets")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <Nav.Link href="/organisations">{$$("organisations")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <Nav.Link href="/groups">{$$("groups")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <Nav.Link href="/about">{$$("about")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                            <Nav.Link href="/login">{$$("logout")}</Nav.Link>
-                        </Nav.Item>
-                    </Nav> }
-                </Navbar.Collapse>
-            </Navbar>
-        </Styles>
-    )
+class NavigationBar extends React.Component {
+    render() {
+        const {t} = this.props;
+        return (
+                <Navbar expand="lg">
+                    <Navbar.Brand  onClick={() => {history.push(Routes.DASHBOARD)}}>
+                        <img width="250px" height="70px" src={WSRLogo} alt="WSR" />
+                    </Navbar.Brand>
+                    <Navbar.Toggle aria-controls="basic-navbar"/>
+                    <Navbar.Collapse id="basic-navbar-nav">
+                        {window.location.pathname !== "/login"  && <Nav className="ml-auto">
+                            <Nav.Item>
+                                <Nav.Link onClick={() => {history.push(Routes.DASHBOARD)}}>{t("dashboard")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
+                                <Nav.Link onClick={() => {history.push(Routes.DATA_SETS)}}>{t("datasets")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
+                                <Nav.Link onClick={() => {history.push(Routes.ORGANISATIONS)}}>{t("organisations")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
+                                <Nav.Link onClick={() => {history.push(Routes.GROUPS)}}>{t("groups")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
+                                <Nav.Link onClick={() => {history.push(Routes.ABOUT)}}>{t("about")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
+                                <Nav.Link  onClick={() => {logout().then(() => {window.location.reload();});
+                                }}>{t("logout")}</Nav.Link>
+                            </Nav.Item>
+                        </Nav> }
+                    </Navbar.Collapse>
+                </Navbar>
+        )
+    }
 }
+
+export default  withRouter(withTranslation()(NavigationBar));

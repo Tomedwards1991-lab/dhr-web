@@ -17,6 +17,18 @@ body {
 .btn-primary {
   background-color: #7D0F06 !important;
   border-color:#7D0F06 !important;
+
+  &:hover{
+    background-color: darken(#7D0F06, 10%) !important;;
+    border-color: darken(#7D0F06, 10%) !important;;
+  }
+
+  &:target{
+    background-color: darken(#7D0F06, 50%) !important;;
+    border-color: darken(#7D0F06, 50%) !important;;
+  }
+
+
 }
 
 .App-link {
@@ -60,4 +72,26 @@ body {
   font-size: 1.375rem;
   color: #FFFFFF;
   align-self: center;
+}
+
+
+.Login {
+  padding: 60px 0;
+}
+
+.Login form {
+  margin: 0 auto;
+  max-width: 320px;
+}
+
+.navbar{
+  background-color: #7D0F06;
+}
+
+.navbar-brand, .navbar-collapse, .navbar-nav .nav-link {
+  color: #FFF !important;
+
+  &:hover{
+    color: #BBB !important;;
+  }
 }

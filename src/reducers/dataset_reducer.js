@@ -8,7 +8,7 @@ const initialState = {
     }
 }
 
-export function dataset(state = initialState, action) {
+export function datasets(state = initialState, action) {
     switch (action.type) {
         case FETCH_DATASET_STATS_SUCCESS:{
             return {...state, data: action.payload.data.result}

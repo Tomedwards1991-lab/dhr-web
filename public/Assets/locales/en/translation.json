@@ -18,5 +18,7 @@
     "no_label": "No Label",
     "confirm_btn_label": "Confirm",
     "close_btn_label": "Close",
-    "add_new": "Add new"
+    "add_new": "Add new",
+    "login_failed": "Login Failed",
+    "enter_email": "Please Enter an e-mail address"
 }

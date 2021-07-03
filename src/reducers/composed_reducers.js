@@ -1,8 +1,10 @@
 import {combineReducers} from "redux";
-import {dataset} from "./dataset_reducer";
+import {datasets} from "./dataset_reducer";
+import {auth} from "./auth_reducers";
 
 const combinedReducers = combineReducers({
-    datasets: dataset
+    datasets,
+    auth
 });
 
 export default combinedReducers;

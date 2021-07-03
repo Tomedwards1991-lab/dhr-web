@@ -1,74 +1,104 @@
-import React, {useState} from "react";
+import React from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import {$$} from "../../helpers/translationHelper";
-import styled from "styled-components";
+import {login} from "../../actions/auth_actions";
+import {connect} from "react-redux";
+import {withTranslation} from "react-i18next";
+import {Routes} from "../../constants/routes";
+import history from '../../helpers/history';
 
-export default function AuthPage() {
 
-    const Styles = styled.div`
-      .Login {
-        padding: 60px 0;
-      }
+class AuthPage extends React.Component {
 
-      .Login form {
-        margin: 0 auto;
-        max-width: 320px;
-      }
-    `;
-
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-
-    function validateForm() {
-        return email.length > 0 && password.length > 0;
+    state = {
+        "email": "",
+        "password": ""
     }
 
-    function handleSubmit(event) {
+    setEmail = (e, InvalidMessage) => {
+        e.target.setCustomValidity(InvalidMessage );
+
+
+        this.setState({
+            "email": e.target.value
+        })
+    }
+
+    setPassword = (e) => {
+        this.setState({
+            "password": e
+        })
+    }
+
+    validateForm = () => {
+        return this.state.email.length > 0 && this.state.password.length > 0;
+    }
+
+    handleSubmit = (event) => {
         event.preventDefault();
     }
 
-    function checkEmailIsValid() {
+    checkEmailIsValid() {
 
         let re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
-        return re.test(email);
+        return re.test(this.state.email);
 
     }
 
-    function handleLogin () {
-        if( validateForm() && checkEmailIsValid()){
-            window.location.href = "/";
+    handleLogin = () => {
+        if (this.validateForm() && this.checkEmailIsValid()) {
+            login(this.state.email, this.state.password).then(() => {
+                history.push(Routes.DASHBOARD)
+            })
         }
     }
 
-    return (
-        <Styles>
+    render() {
+        const {t} = this.props;
+
+        return (
             <div className="Login card">
-                <Form onSubmit={handleSubmit}>
-                    <h2 style={{"textAlign" : "center"}}>{$$("login")}</h2>
+                <Form onSubmit={this.handleSubmit}>
+                    <h2 style={{"textAlign": "center"}}>{t("login")}</h2>
                     <Form.Group size="lg" controlId="email">
-                        <Form.Label>{$$("email")}</Form.Label>
+                        <Form.Label>{t("email")}</Form.Label>
                         <Form.Control
                             autoFocus
                             type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            value={this.state.email}
+                            onChange={(e) => this.setEmail(e, t("enter_email"))}
                         />
                     </Form.Group>
                     <Form.Group size="lg" controlId="password">
-                        <Form.Label>{$$("password")}</Form.Label>
+                        <Form.Label>{t("password")}</Form.Label>
                         <Form.Control
                             type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            value={this.state.password}
+                            onChange={(e) => this.setPassword(e.target.value)}
                         />
                     </Form.Group>
-                    <Button block size="lg" type="submit"  onClick={ handleLogin }>
-                        {$$("login")}
+                    <Button block size="lg" type="submit" onClick={this.handleLogin}>
+                        {t("login")}
                     </Button>
+                    <br/>
+                    <br/>
+                    {this.state.email === "" && this.props.auth.data !== undefined && this.props.auth.data.login === "LOGIN_ERROR" &&
+                    <h6 style={{textAlign: "center"}} className={"text-danger"}> {t("login_failed")} </h6>}
                 </Form>
             </div>
-        </Styles>
-    );
+        );
+    }
 }
+
+function mapStateToProps(state) {
+    return {
+        auth: state.auth
+    }
+}
+
+const matchDispatchToProps = {
+
+}
+
+export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(AuthPage));
