@@ -2,6 +2,7 @@
   "name": "dhr-web",
   "version": "0.1.0",
   "private": true,
+  "homepage": "./",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^5.15.3",
     "@popperjs/core": "^2.9.2",
@@ -11,6 +12,7 @@
     "axios": "^0.21.1",
     "bootstrap": "^5.0.0-beta3",
     "flag-icon-css": "^3.5.0",
+    "history": "4.10.1",
     "i18next": "^20.3.1",
     "i18next-browser-languagedetector": "^6.1.1",
     "i18next-http-backend": "^1.2.6",
@@ -21,6 +23,7 @@
     "react-data-table-component": "^6.11.7",
     "react-dom": "^17.0.2",
     "react-flag-icon-css": "^1.0.25",
+    "react-history": "^0.18.2",
     "react-i18next": "^11.10.0",
     "react-redux": "^7.2.4",
     "react-router-dom": "^5.2.0",

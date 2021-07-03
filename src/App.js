@@ -1,5 +1,5 @@
 import './App.scss';
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { Router, Switch } from "react-router-dom";
 import React from "react";
 import {Dashboard} from "./components/Dashboard/Dashboard";
 import DataSets from "./components/DataSets/DataSets";
@@ -7,54 +7,62 @@ import {NoMatch} from "./components/Errors/NoMatch";
 import {About} from "./components/About/About";
 import Groups from "./components/Groups/Groups";
 import Organisations from "./components/Organisations/Organisations";
-import {Layout} from "./components/Layout/Layout";
-import {NavigationBar} from "./components/NavBar/NavigationBar";
+import NavigationBar from "./components/NavBar/NavigationBar";
 import AuthPage from "./components/Auth/AuthPage"
 import  'bootstrap/dist/js/bootstrap'
 import  'bootstrap/dist/css/bootstrap.min.css'
 import Footer from "./components/Footer/Footer";
+import {Routes} from "./constants/routes";
+import {RouteWrapper} from "./components/wrapper/RouteWrapper";
+import history from "./helpers/history";
 
 
 
 class App extends React.Component{
     render(){
         return (
-            <React.Fragment>
-                <NavigationBar />
-                <Layout>
-                    <Router>
+            <Router history={history}>
+                        <NavigationBar />
                         <Switch>
-                            <Route exact path={"/"}  component={Dashboard}/>
-
-                            <Route
-                                path={"/login"}
+                            <RouteWrapper
+                                isPrivate ={true}
+                                exact path={Routes.DASHBOARD}
+                                component={Dashboard}
+                            />
+                            <RouteWrapper
+                                isPrivate ={false}
+                                path={Routes.LOGIN}
                                 component={AuthPage}
                             />
 
-                            <Route
-                                path={"/data-sets"}
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.DATA_SETS}
                                 component={DataSets}
                             />
-                            <Route
-                                path={"/organisations"}
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.ORGANISATIONS}
                                 component={Organisations}
                             />
-                            <Route
-                                path={"/groups"}
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.GROUPS}
                                 component={Groups}
                             />
-                            <Route
-                                path={"/about"}
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.ABOUT}
                                 component={About}
                             />
-                            <Route
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path="*"
                                 component={NoMatch}
                             />
                         </Switch>
-                    </Router>
                     <Footer/>
-                </Layout>
-            </React.Fragment>
+            </Router>
         );
     }
 }

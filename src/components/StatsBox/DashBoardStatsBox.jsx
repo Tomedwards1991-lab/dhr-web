@@ -43,6 +43,7 @@ class DashBoardStatsBox extends React.Component {
 }
 
 function mapStateToProps(state){
+    console.log(state)
     return {
         datasets: state.datasets,
     }

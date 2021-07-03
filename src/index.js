@@ -15,7 +15,7 @@ import store from "./store";
 ReactDOM.render(
   <React.StrictMode>
       <Suspense fallback={<div/>}>
-          <Provider store = {store} >
+          <Provider store = {store}>
               <App />
           </Provider>
       </Suspense>
