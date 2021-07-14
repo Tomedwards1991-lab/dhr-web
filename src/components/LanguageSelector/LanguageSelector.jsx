@@ -18,7 +18,7 @@ export const LanguageSelector = () => {
 
     return (
         <div className="dropdown" style={{ "position": "absolute", "right" : "0px", "top": "30px", "paddingRight": "80px", "marginLeft": "20px"}}>
-            <button className="btn btn-secondary dropdown-toggle"
+            <button className="btn dropdown-toggle"
                     type="button"
                     id ="dropdownMenuButton1"
                     style={{"color": "#000000", "backgroundColor": "#FFFFFF"}}
