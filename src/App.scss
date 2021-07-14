@@ -1,6 +1,7 @@
 
 body {
   background-color: #EDEDED !important;
+  font-family: Helvetica, sans-serif !important;
 }
 
 .App {
@@ -14,18 +15,33 @@ body {
   transition: 0.3s;
 }
 
-.btn-primary {
-  background-color: #7D0F06 !important;
-  border-color:#7D0F06 !important;
+.btn-secondary {
+  background-color: #3c3c3b !important;
+  border-color:#3c3c3b !important;
 
   &:hover{
-    background-color: darken(#7D0F06, 10%) !important;;
-    border-color: darken(#7D0F06, 10%) !important;;
+    background-color: darken(#3c3c3b, 10%) !important;;
+    border-color: darken(#3c3c3b, 10%) !important;;
   }
 
   &:target{
-    background-color: darken(#7D0F06, 50%) !important;;
-    border-color: darken(#7D0F06, 50%) !important;;
+    background-color: darken(#3c3c3b, 50%) !important;;
+    border-color: darken(#3c3c3b, 50%) !important;;
+  }
+}
+
+.btn-primary {
+  background-color: #be1621 !important;
+  border-color:#be1621 !important;
+
+  &:hover{
+    background-color: darken(#be1621, 10%) !important;;
+    border-color: darken(#be1621, 10%) !important;;
+  }
+
+  &:target{
+    background-color: darken(#be1621, 50%) !important;;
+    border-color: darken(#be1621, 50%) !important;;
   }
 
 
@@ -85,7 +101,7 @@ body {
 }
 
 .navbar{
-  background-color: #7D0F06;
+  background: linear-gradient(90deg, rgba(233,78,27,1) 35%, rgba(155,25,32,1) 100%);
 }
 
 .navbar-brand, .navbar-collapse, .navbar-nav .nav-link {

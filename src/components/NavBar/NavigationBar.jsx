@@ -1,6 +1,6 @@
 import React from "react";
 import {Nav, Navbar} from "react-bootstrap";
-import WSRLogo from "../../resources/WSRLogo.svg";
+import WSRLogo from "../../resources/WSR-Logo.svg";
 import {Routes} from "../../constants/routes";
 import {withRouter} from "react-router-dom";
 import {withTranslation} from "react-i18next";
