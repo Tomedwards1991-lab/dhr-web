@@ -5,5 +5,6 @@ export const Routes = {
     ORGANISATIONS: "/organisations",
     GROUPS: "/groups",
     ABOUT: "/about",
-    MAIN_PAGE: "/"
+    MAIN_PAGE: "/",
+    VIEW_DATASET:"/view-data-sets",
 }

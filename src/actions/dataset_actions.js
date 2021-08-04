@@ -1,6 +1,11 @@
-import { reportsService } from "../service/reports_service"
+import {reportsService} from "../service/reports_service"
 import store from '../store'
-import {FETCH_DATASET_STATS_ERROR, FETCH_DATASET_STATS_SUCCESS} from "./actions"
+import {
+    FETCH_DATASET_STATS_ERROR,
+    FETCH_DATASET_STATS_SUCCESS,
+    FETCH_DATASETS_ERROR, FETCH_DATASETS_FILES_ERROR, FETCH_DATASETS_FILES_SUCCESS,
+    FETCH_DATASETS_SUCCESS, SELECT_DATASET
+} from "./actions"
 
 export async function fetchDatasetStats() {
 
@@ -13,4 +18,40 @@ export async function fetchDatasetStats() {
             }
         })
 
+}
+
+
+
+export async function fetchDatasets() {
+
+    return await reportsService.fetchDatasets().then((res) => {
+        if(res) {
+            store.dispatch({type: FETCH_DATASETS_SUCCESS, payload: res})
+        } else {
+            store.dispatch({type: FETCH_DATASETS_ERROR})
+        }
+    })
+}
+
+export async function addFileToDataset(form) {
+    return await reportsService.addFileToDataset(form)
+}
+
+export async function fetchSelectedDatasetFiles(dataSetId) {
+
+    return await reportsService.fetchSelectedDatasetFiles(dataSetId).then((res) => {
+        if(res) {
+            store.dispatch({type: FETCH_DATASETS_FILES_SUCCESS, payload: res})
+        } else {
+            store.dispatch({type: FETCH_DATASETS_FILES_ERROR})
+        }
+    })
+}
+
+export function setSelectedDataSet(id){
+    store.dispatch({type: SELECT_DATASET, payload: id})
+}
+
+export async function createDataSet(form) {
+    return await reportsService.createDataSet(form)
 }
