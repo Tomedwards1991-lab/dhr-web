@@ -25,15 +25,15 @@ class DashBoardStatsBox extends React.Component {
                 <br/>
                 <div className="row">
                     <div className="col-4">
-                        <h2> {this.props.datasets.data.Datasets} </h2>
+                        <h2> {this.props.stats.data.Datasets} </h2>
                         <h3>{t("datasets")} </h3>
                     </div>
                     <div className="col-4">
-                        <h2> {this.props.datasets.data.Organisations} </h2>
+                        <h2> {this.props.stats.data.Organisations} </h2>
                         <h3> {t("organisations")}</h3>
                     </div>
                     <div className="col-4">
-                        <h2> {this.props.datasets.data.Groups} </h2>
+                        <h2> {this.props.stats.data.Groups} </h2>
                         <h3> {t("groups")}</h3>
                     </div>
                 </div>
@@ -43,9 +43,8 @@ class DashBoardStatsBox extends React.Component {
 }
 
 function mapStateToProps(state){
-    console.log(state)
     return {
-        datasets: state.datasets,
+        stats: state.stats,
     }
 }
 

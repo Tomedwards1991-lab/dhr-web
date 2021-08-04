@@ -20,5 +20,6 @@
     "close_btn_label": "Close",
     "add_new": "Add new",
     "login_failed": "Login Failed",
-    "enter_email": "Please Enter an e-mail address"
+    "enter_email": "Please Enter an e-mail address",
+    "no_dataset_selected" : "No Dataset Selected"
 }

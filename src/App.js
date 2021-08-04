@@ -15,6 +15,7 @@ import Footer from "./components/Footer/Footer";
 import {Routes} from "./constants/routes";
 import {RouteWrapper} from "./components/wrapper/RouteWrapper";
 import history from "./helpers/history";
+import DataSet from "./components/DataSets/DataSet";
 
 
 
@@ -40,6 +41,13 @@ class App extends React.Component{
                                 path={Routes.DATA_SETS}
                                 component={DataSets}
                             />
+
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.VIEW_DATASET}
+                                component={DataSet}
+                            />
+
                             <RouteWrapper
                                 isPrivate ={true}
                                 path={Routes.ORGANISATIONS}

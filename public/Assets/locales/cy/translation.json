@@ -20,5 +20,7 @@
   "close_btn_label": "Caewch",
   "add_new": "Ychwanegu newydd",
   "login_failed": "Methu Mewngofnodi",
-  "enter_email": "Rhowch gyfeiriad e-bost"
+  "enter_email": "Rhowch gyfeiriad e-bost",
+  "no_dataset_selected" : "Dim Setiau data"
+
 }
