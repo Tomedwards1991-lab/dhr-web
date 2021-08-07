@@ -17,14 +17,16 @@ export const LanguageSelector = () => {
     ]
 
     return (
-        <div className="dropdown" style={{ "position": "absolute", "right" : "0px", "top": "30px", "paddingRight": "80px", "marginLeft": "20px"}}>
+        <div className="dropdown"
+             style={{ "position": "absolute", "right" : "0px", "top": "30px", "paddingRight": "80px", "marginLeft": "20px"}}>
             <button className="btn dropdown-toggle"
                     type="button"
                     id ="dropdownMenuButton1"
                     style={{"color": "#000000", "backgroundColor": "#FFFFFF"}}
                     data-bs-toggle = "dropdown"
                     aria-expanded="false">{$$("language")} </button>
-            <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <ul className="dropdown-menu"
+                aria-labelledby="dropdownMenuButton1">
                 {languages.map(({code, name, country_code}) => (
                     <li key={country_code}>
                         <button className="dropdown-item"

@@ -9,7 +9,6 @@ import history from '../../helpers/history';
 
 
 class AuthPage extends React.Component {
-
     state = {
         "email": "",
         "password": ""
@@ -17,7 +16,6 @@ class AuthPage extends React.Component {
 
     setEmail = (e, InvalidMessage) => {
         e.target.setCustomValidity(InvalidMessage );
-
 
         this.setState({
             "email": e.target.value
@@ -39,11 +37,8 @@ class AuthPage extends React.Component {
     }
 
     checkEmailIsValid() {
-
         let re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-
         return re.test(this.state.email);
-
     }
 
     handleLogin = () => {
@@ -56,12 +51,12 @@ class AuthPage extends React.Component {
 
     render() {
         const {t} = this.props;
-
         return (
             <div className="Login card">
                 <Form onSubmit={this.handleSubmit}>
                     <h2 style={{"textAlign": "center"}}>{t("login")}</h2>
-                    <Form.Group size="lg" controlId="email">
+                    <Form.Group size="lg"
+                                controlId="email">
                         <Form.Label>{t("email")}</Form.Label>
                         <Form.Control
                             autoFocus
@@ -70,7 +65,8 @@ class AuthPage extends React.Component {
                             onChange={(e) => this.setEmail(e, t("enter_email"))}
                         />
                     </Form.Group>
-                    <Form.Group size="lg" controlId="password">
+                    <Form.Group size="lg"
+                                controlId="password">
                         <Form.Label>{t("password")}</Form.Label>
                         <Form.Control
                             type="password"
@@ -78,13 +74,16 @@ class AuthPage extends React.Component {
                             onChange={(e) => this.setPassword(e.target.value)}
                         />
                     </Form.Group>
-                    <Button block size="lg" type="submit" onClick={this.handleLogin}>
+                    <Button block size="lg"
+                            type="submit"
+                            onClick={this.handleLogin}>
                         {t("login")}
                     </Button>
                     <br/>
                     <br/>
                     {this.state.email === "" && this.props.auth.data !== undefined && this.props.auth.data.login === "LOGIN_ERROR" &&
-                    <h6 style={{textAlign: "center"}} className={"text-danger"}> {t("login_failed")} </h6>}
+                    <h6 style={{textAlign: "center"}}
+                        className={"text-danger"}> {t("login_failed")} </h6>}
                 </Form>
             </div>
         );

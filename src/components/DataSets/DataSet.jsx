@@ -42,8 +42,6 @@ class DataSet extends React.Component {
             fetchSelectedDatasetFiles(this.props.selectedDataset).then(r => {
             })
         })
-
-
         this.onHideAddModal()
 
     }
@@ -74,7 +72,6 @@ class DataSet extends React.Component {
 
         const {t} = this.props;
 
-        // this will need to be replaced by an API call
         const data = this.props.selectedDatasetFiles
 
 
@@ -92,9 +89,7 @@ class DataSet extends React.Component {
             },
         ];
 
-
         return (
-
             <div>
                 <h1> {this.getTitle(t("no_dataset_selected"))} </h1>
                 <DataTable
@@ -106,7 +101,8 @@ class DataSet extends React.Component {
                 />
 
                 {ReactDOM.createPortal(
-                    <div className="blue-button-container" onClick={this.onShowAddModal}>
+                    <div className="blue-button-container"
+                         onClick={this.onShowAddModal}>
                         <i className="add-new-button fa fa-plus"/>
                     </div>, domNode
                 )}
@@ -117,7 +113,10 @@ class DataSet extends React.Component {
                                onConfirm={this.onConfirmAddModal}
                 >
                     <div>
-                        <input type="file" name="file" accept="application/pdf" onChange={this.changeHandler}/>
+                        <input type="file"
+                               name="file"
+                               accept="application/pdf"
+                               onChange={this.changeHandler}/>
                     </div>
 
                 </CenteredModal>

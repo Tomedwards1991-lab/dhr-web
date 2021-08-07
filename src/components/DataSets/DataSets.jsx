@@ -9,20 +9,17 @@ import {createDataSet, fetchDatasets, setSelectedDataSet} from "../../actions/da
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 
-
-
 class DataSets extends React.Component {
-
     state = {
         showAddModal: false,
         newTitle: "",
         newSummary: "",
         newYear: ""
     }
+
     componentDidMount() {
         fetchDatasets().then(r => {})
     }
-
 
     onShowAddModal = () => {
         this.setState({
@@ -42,11 +39,8 @@ class DataSets extends React.Component {
             summary: this.state.newSummary,
             year: this.state.newYear
         }
-
         createDataSet(form).then(r => { fetchDatasets().then(r => {})})
-
         this.onHideAddModal()
-
     }
 
     onYearChange = (year) => {
@@ -59,15 +53,12 @@ class DataSets extends React.Component {
         this.setState({
             newTitle : evt.target.value
         })
-
     }
-
 
     onDescriptionChange = (evt) => {
         this.setState({
             newSummary : evt.target.value
         })
-
     }
 
     selected = (id) => {
@@ -80,15 +71,13 @@ class DataSets extends React.Component {
 
         const {t} = this.props;
 
-        // this will need to be replaced by an API call
         const data = this.props.datasets
-
 
         const columns = [
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
             },
             {
                 name: t("date"),
@@ -98,54 +87,59 @@ class DataSets extends React.Component {
             },
         ];
 
-
         return (
-
             <div>
                 <h1> {t("datasets")} </h1>
-
                 <DataTable
                     title={t("datasets")}
                     columns={columns}
                     data={data}
                     selectableRows
                 />
-
                 {ReactDOM.createPortal(
                     <div className="blue-button-container" onClick={this.onShowAddModal}>
                             <i className="add-new-button fa fa-plus"/>
                     </div>,domNode
                 )}
-
                 <CenteredModal title={t("add_new")}
                                show={this.state.showAddModal}
                                onHide={this.onHideAddModal}
                                onConfirm={this.onConfirmAddModal}
                 >
-
                     <form>
-                        <label htmlFor="title">Title:</label>
+                        <label
+                            htmlFor="title">{t("title")}:</label>
                         <br />
-                        <input type="text" id="title" name="title" onChange={this.onNameChange} value={this.state.newTitle}/>
+                        <input
+                            className={"form-element"}
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder={t("title")}
+                            onChange={this.onNameChange}
+                            value={this.state.newTitle}/>
                         <br/>
-
-                        <label htmlFor="description">Description:</label>
                         <br />
-                        <input type="text" id="description" onChange={this.onDescriptionChange} name="description" value={this.state.newSummary}/>
+                        <label htmlFor="description">{t("description")}:</label>
+                        <br />
+                        <input
+                            className={"form-element"}
+                            type="text"
+                            id="description"
+                            onChange={this.onDescriptionChange}
+                            name="description"
+                            placeholder={t("description")}
+                            value={this.state.newSummary}/>
                         <br/>
                         <br/>
-
+                        <label
+                            htmlFor="date">{t("year")}</label>
                         <YearPicker
+                            id="date"
                             onChange={this.onYearChange}
                         />
-
-
                     </form>
-
-
-
                 </CenteredModal>
-
             </div>
         )
     }

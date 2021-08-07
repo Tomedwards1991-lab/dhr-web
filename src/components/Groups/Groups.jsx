@@ -32,7 +32,6 @@ class Groups extends React.Component {
     }
 
     onConfirmAddModal = () => {
-        alert("boo")
     }
 
     render() {
