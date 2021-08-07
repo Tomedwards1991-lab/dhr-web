@@ -21,6 +21,7 @@
   "add_new": "Ychwanegu newydd",
   "login_failed": "Methu Mewngofnodi",
   "enter_email": "Rhowch gyfeiriad e-bost",
-  "no_dataset_selected" : "Dim Setiau data"
-
+  "no_dataset_selected" : "Dim Setiau data",
+  "description": "Disgrifiad",
+  "year": "Blwyddyn"
 }

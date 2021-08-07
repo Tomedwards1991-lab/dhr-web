@@ -21,5 +21,7 @@
     "add_new": "Add new",
     "login_failed": "Login Failed",
     "enter_email": "Please Enter an e-mail address",
-    "no_dataset_selected" : "No Dataset Selected"
+    "no_dataset_selected" : "No Dataset Selected",
+    "description": "Description",
+    "year": "Year"
 }
