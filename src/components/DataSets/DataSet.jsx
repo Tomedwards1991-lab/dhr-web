@@ -4,18 +4,42 @@ import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
 import * as ReactDOM from "react-dom";
 import CenteredModal from "../shared/CenteredModal";
-import {fetchSelectedDatasetFiles, addFileToDataset} from "../../actions/dataset_actions";
+import {fetchSelectedDatasetFiles, addFileToDataset, setSelectedDataSet} from "../../actions/dataset_actions";
+import history from "../../helpers/history";
+import {Routes} from "../../constants/routes";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 
 class DataSet extends React.Component {
 
     state = {
         showAddModal: false,
-        selectedFile: ""
+        selectedFile: "",
+        dateOfPublication: 0,
+        dateOfIncident:0,
+        reportType: "",
+        organisation: ""
+    }
+
+    selected = () => {
+        history.push(Routes.VIEW_PDF)
     }
 
     componentDidMount() {
         fetchSelectedDatasetFiles(this.props.selectedDataset).then(r => {
+        })
+    }
+
+    setPublicationDate = (date) => {
+        this.setState({
+            dateOfPublication : date
+        })
+    }
+
+    setIncidentDate = (date) => {
+        this.setState({
+            dateOfIncident : date
         })
     }
 
@@ -36,6 +60,10 @@ class DataSet extends React.Component {
         let form = {
             datasetId: this.props.selectedDataset,
             title: this.state.selectedFile,
+            dateOfIncident: this.state.dateOfIncident,
+            dateOfPublication: this.state.dateOfPublication,
+            reportType: this.state.reportType,
+            organisation: this.state.organisation
         }
 
         addFileToDataset(form).then(r => {
@@ -67,6 +95,18 @@ class DataSet extends React.Component {
         return blank
     }
 
+    onReportTypeChange = (evt) => {
+        this.setState({
+            reportType : evt.target.value
+        })
+    }
+
+    onOrgChange = (evt) => {
+        this.setState({
+            organisation : evt.target.value
+        })
+    }
+
     render() {
         let domNode = document.getElementById("new-btn")
 
@@ -79,8 +119,36 @@ class DataSet extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div>
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
                     <div style={{fontWeight: 700}}>{row.title}</div>
+                </div>,
+            },
+            {
+                name: t("date_of_publication"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                    <div style={{fontWeight: 700}}>{row.dateOfPublication.split("T")[0]}</div>
+                </div>,
+            },
+            {
+                name: t("date_of_incident"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                    <div style={{fontWeight: 700}}>{row.dateOfIncident.split("T")[0]}</div>
+                </div>,
+            },
+            {
+                name: t("type_of_report"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                    <div style={{fontWeight: 700}}>{row.reportType}</div>
+                </div>,
+            },
+            {
+                name: t("organisation"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                    <div style={{fontWeight: 700}}>{row.organisation}</div>
                 </div>,
             },
             {
@@ -113,6 +181,39 @@ class DataSet extends React.Component {
                                onConfirm={this.onConfirmAddModal}
                 >
                     <div>
+                        <label
+                            htmlFor="reportType">{t("type_of_report")} :</label>
+                        <br />
+                        <input id="reportType"
+                               type="text"
+                               name="file"
+                               value={this.state.reportType}
+                               onChange={this.onReportTypeChange}/>
+                        <br/>
+                        <br/>
+                        <label
+                            htmlFor="dateOfPub">{t("date_of_publication")}:</label>
+                        <br />
+                        <DatePicker id="dateOfPub" selected={this.state.dateOfPublication} onChange={(date) => this.setPublicationDate(date)} />
+                        <br/>
+                        <br/>
+                        <label
+                            htmlFor="dateOfInc">{t("date_of_incident")}:</label>
+                        <br />
+                        <DatePicker id="dateOfInc" selected={this.state.dateOfIncident} onChange={(date) => this.setIncidentDate(date)} />
+                        <br/>
+                        <br/>
+                        <label
+                            htmlFor="reportType">{t("organisation")} :</label>
+                        <br/>
+                        <input id="organisation"
+                               type="text"
+                               name="file"
+                               value={this.state.organisation}
+                               onChange={this.onOrgChange}/>
+
+                        <br/>
+                        <br/>
                         <input type="file"
                                name="file"
                                accept="application/pdf"

@@ -23,5 +23,18 @@
     "enter_email": "Please Enter an e-mail address",
     "no_dataset_selected" : "No Dataset Selected",
     "description": "Description",
-    "year": "Year"
+    "year": "Year",
+    "search": "Search",
+    "results": "Results",
+    "theme_tag_cloud_passages": "Themes per number of passages",
+    "theme_tag_cloud_documents": "Themes per number of documents",
+    "type_of_report": "Type of Report",
+    "date_of_publication": "Date of Publication",
+    "date_of_incident": "Date of Incident",
+    "organisation" : "Organisation",
+    "themes": "Themes",
+    "search_by_theme": "Search by Theme",
+    "publications_outputs": "Publications / Outputs",
+    "report_types" : "Report Types",
+    "background" : "Background"
 }

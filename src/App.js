@@ -16,6 +16,9 @@ import {Routes} from "./constants/routes";
 import {RouteWrapper} from "./components/wrapper/RouteWrapper";
 import history from "./helpers/history";
 import DataSet from "./components/DataSets/DataSet";
+import viewPDF from "./components/PDFViewer/viewPDF";
+import Search from "./components/Search/Search";
+import DocumentViewer from "./components/DocumentViewer/DocumentViewer";
 
 
 
@@ -50,6 +53,18 @@ class App extends React.Component{
 
                             <RouteWrapper
                                 isPrivate ={true}
+                                path={Routes.VIEW_PDF}
+                                component={viewPDF}
+                            />
+
+                            <RouteWrapper
+                                isPrivate={true}
+                                path={Routes.SEARCH}
+                                component={Search}
+                            />
+
+                            <RouteWrapper
+                                isPrivate ={true}
                                 path={Routes.ORGANISATIONS}
                                 component={Organisations}
                             />
@@ -62,6 +77,11 @@ class App extends React.Component{
                                 isPrivate ={true}
                                 path={Routes.ABOUT}
                                 component={About}
+                            />
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.DOC_VIEWER}
+                                component={DocumentViewer}
                             />
                             <RouteWrapper
                                 isPrivate ={true}

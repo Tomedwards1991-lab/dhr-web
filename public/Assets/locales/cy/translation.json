@@ -23,5 +23,19 @@
   "enter_email": "Rhowch gyfeiriad e-bost",
   "no_dataset_selected" : "Dim Setiau data",
   "description": "Disgrifiad",
-  "year": "Blwyddyn"
+  "year": "Blwyddyn",
+  "search": "Chwilio",
+  "results": "Canlyniadau",
+  "theme_tag_cloud_passages": "Themâu fesul nifer o ddarnau",
+  "theme_tag_cloud_documents": "Themâu fesul nifer o ddogfennau",
+  "type_of_report": "Math o Adroddiad",
+  "date_of_publication": "Dyddiad Cyhoeddi",
+  "date_of_incident": "Dyddiad y Digwyddiad",
+  "organisation" : "Sefydliadau",
+  "themes": "Thema",
+  "search_by_theme": "Chwilio yn ôl Thema",
+  "publications_outputs": "Publications / Outputs",
+  "report_types" : "Report Types",
+  "background" : "Background"
+
 }
