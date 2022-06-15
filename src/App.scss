@@ -4,6 +4,28 @@ body {
   font-family: Helvetica, sans-serif !important;
 }
 
+#root {
+  background-color: #EDEDED !important;
+  height: 1250px;
+  //height: -webkit-fill-available !important;
+}
+
+h1{
+  font-size: revert !important;
+}
+h2{
+  font-size: revert !important;
+}
+h3{
+  font-size: revert !important;
+}
+h4{
+  font-size: revert !important;
+}
+h5{
+  font-size: revert !important;
+}
+
 .App {
   text-align: center;
 }
@@ -95,7 +117,9 @@ body {
   align-self: center;
 }
 
-
+.pdf-container{
+  height:1250px;
+}
 .Login {
   padding: 60px 0;
 }
@@ -125,4 +149,57 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
+}
+
+.columns{
+
+}
+
+.is-gapless{
+
+}
+
+.box{
+
+}
+
+.is-mobile{
+
+}
+
+.tab-button {
+  background-color: lightgray; /* Green */
+  border: none;
+  width: 50%;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+
+.selected {
+  background-color: gray; /* Green */
+
+}
+
+
+.icon{
+  display: none !important;
+}
+
+.has-text-white{
+  color: #ffffff;
+}
+
+.has-background-black{
+  background: #000000;
+}
+.has-margin-top-15{
+  margin-bottom: 15px;
+}
+.has-margin-bottom-15{
+  margin-top: 15px;
+
 }

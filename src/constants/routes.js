@@ -7,4 +7,7 @@ export const Routes = {
     ABOUT: "/about",
     MAIN_PAGE: "/",
     VIEW_DATASET:"/view-data-sets",
+    VIEW_PDF:"/view-pdf",
+    SEARCH:"/search",
+    DOC_VIEWER:"/doc-viewer"
 }

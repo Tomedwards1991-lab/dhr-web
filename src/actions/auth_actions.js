@@ -1,5 +1,7 @@
 import store from '../store'
-import {LOGIN_ERROR, LOGIN_SUCCESS, LOGOUT} from "./actions"
+import {LOGIN_ERROR,
+        LOGIN_SUCCESS,
+        LOGOUT} from "./actions"
 import {authService} from "../service/auth_service";
 
 export async function login(email, password) {

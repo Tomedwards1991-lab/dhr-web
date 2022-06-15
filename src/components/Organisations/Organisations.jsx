@@ -4,18 +4,43 @@ import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
 import * as ReactDOM from "react-dom";
 import CenteredModal from "../shared/CenteredModal";
+import {addOrganisation, fetchOrganisations} from "../../actions/organisation_actions"
 
 
 
 class Organisations extends React.Component {
 
     state = {
-        showAddModal: false
+        showAddModal: false,
+        newTitle: "",
+        newSummary: ""
     }
 
     onShowAddModal = () => {
         this.setState({
             showAddModal: true
+        })
+    }
+
+    onConfirmAddModal = () => {
+        let form = {
+            title: this.state.newTitle,
+            summary: this.state.newSummary,
+            year: this.state.newYear
+        }
+        addOrganisation(form).then(r => { fetchOrganisations().then(r => {})})
+        this.onHideAddModal()
+    }
+
+    onDescriptionChange = (evt) => {
+        this.setState({
+            newSummary : evt.target.value
+        })
+    }
+
+    onNameChange = (evt) => {
+        this.setState({
+            newTitle : evt.target.value
         })
     }
 
@@ -25,24 +50,16 @@ class Organisations extends React.Component {
         })
     }
 
-    onConfirmAddModal = () => {
-        alert("boo")
-    }
 
     componentDidMount() {
-
+        fetchOrganisations().then(r => {})
     }
 
     render() {
 
         let domNode = document.getElementById("new-btn")
-
-
         const {t} = this.props;
-
-        // this will need to be replaced by an API call
-        const data = [{ id: 1, title: 'Cardiff University', summary: "A University located in the Wales' capital city", expanderDisabled: true }, { id: 2, title: 'USW', summary: "A University located in Newport South Wales", expanderDisabled: true }];
-
+        const data = this.props.organisations
         const columns = [
             {
                 name: t("title"),
@@ -76,6 +93,31 @@ class Organisations extends React.Component {
                                onHide={this.onHideAddModal}
                                onConfirm={this.onConfirmAddModal}
                 >
+                    <form>
+                        <label
+                            htmlFor="title">{t("title")}:</label>
+                        <br />
+                        <input
+                            className={"form-element"}
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder={t("title")}
+                            onChange={this.onNameChange}
+                            value={this.state.newTitle}/>
+                        <br/>
+                        <br />
+                        <label htmlFor="description">{t("description")}:</label>
+                        <br />
+                        <input
+                            className={"form-element"}
+                            type="text"
+                            id="description"
+                            onChange={this.onDescriptionChange}
+                            name="description"
+                            placeholder={t("description")}
+                            value={this.state.newSummary}/>
+                    </form>
 
                 </CenteredModal>
 
@@ -87,6 +129,7 @@ class Organisations extends React.Component {
 
 function mapStateToProps(state){
     return {
+        organisations: state.organisations.data,
     }
 }
 

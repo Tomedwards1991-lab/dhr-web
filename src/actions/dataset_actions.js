@@ -3,8 +3,11 @@ import store from '../store'
 import {
     FETCH_DATASET_STATS_ERROR,
     FETCH_DATASET_STATS_SUCCESS,
-    FETCH_DATASETS_ERROR, FETCH_DATASETS_FILES_ERROR, FETCH_DATASETS_FILES_SUCCESS,
-    FETCH_DATASETS_SUCCESS, SELECT_DATASET
+    FETCH_DATASETS_ERROR,
+    FETCH_DATASETS_FILES_ERROR,
+    FETCH_DATASETS_FILES_SUCCESS,
+    FETCH_DATASETS_SUCCESS,
+    SELECT_DATASET
 } from "./actions"
 
 export async function fetchDatasetStats() {
@@ -19,8 +22,6 @@ export async function fetchDatasetStats() {
         })
 
 }
-
-
 
 export async function fetchDatasets() {
 
