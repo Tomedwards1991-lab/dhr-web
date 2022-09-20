@@ -17,6 +17,7 @@
     "i18next-browser-languagedetector": "^6.1.1",
     "i18next-http-backend": "^1.2.6",
     "material-design-icons": "^3.0.1",
+    "md5": "^2.3.0",
     "multiselect-react-dropdown": "^2.0.7",
     "node-sass": "^6.0.0",
     "pdf-viewer-reactjs": "^2.2.3",

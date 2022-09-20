@@ -6,6 +6,7 @@ import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 import {Routes} from "../../constants/routes";
 import history from '../../helpers/history';
+import md5 from "md5";
 
 
 class AuthPage extends React.Component {
@@ -43,7 +44,7 @@ class AuthPage extends React.Component {
 
     handleLogin = () => {
         if (this.validateForm() && this.checkEmailIsValid()) {
-            login(this.state.email, this.state.password).then(() => {
+            login(this.state.email, md5(this.state.password)).then(() => {
                 history.push(Routes.DASHBOARD)
             })
         }
