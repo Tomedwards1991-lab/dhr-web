@@ -36,6 +36,9 @@
   "search_by_theme": "Chwilio yn ôl Thema",
   "publications_outputs": "Publications / Outputs",
   "report_types" : "Report Types",
+  "account" : "Cyfrif",
+  "remove_account" : "Dileu cyfrif a dirymu mynediad i'r WSR",
+  "delete" : "Dileu",
   "background" : "Background"
 
 }

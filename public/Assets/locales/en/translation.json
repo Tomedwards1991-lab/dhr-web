@@ -36,5 +36,8 @@
     "search_by_theme": "Search by Theme",
     "publications_outputs": "Publications / Outputs",
     "report_types" : "Report Types",
+    "account" : "Account",
+    "remove_account" : "Delete account and revoke access to the WSR",
+    "delete" : "Delete",
     "background" : "Background"
 }

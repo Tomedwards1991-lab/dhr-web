@@ -1,8 +1,9 @@
-import {LOGIN} from "../constants/api_paths"
+import {DELETE, LOGIN} from "../constants/api_paths"
 import axios from "axios";
 
 export const authService = {
-    login
+    login,
+    deleteUser
 };
 
 export async function login(email, password) {
@@ -16,4 +17,9 @@ export async function login(email, password) {
             }
         }
     );
+}
+
+export async function deleteUser(user) {
+    return await axios.post(DELETE,{},
+        {params: {user}})
 }

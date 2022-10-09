@@ -35,6 +35,9 @@ class NavigationBar extends React.Component {
                                 <Nav.Link onClick={() => {history.push(Routes.ABOUT)}}>{t("about")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
+                                <Nav.Link onClick={() => {history.push(Routes.ACCOUNT)}}>{t("account")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
                                 <Nav.Link  onClick={() => {logout().then(() => {window.location.reload();});
                                 }}>{t("logout")}</Nav.Link>
                             </Nav.Item>

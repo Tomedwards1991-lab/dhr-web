@@ -12,3 +12,4 @@ export const GET_ORGANISATIONS = `${SERVER_URL}/api/organisations`
 export const POST_ORGANISATION = `${SERVER_URL}/api/create-organisation`
 export const POST_FILE = `${SERVER_URL}/api/add-file-to-dataset`
 export const LOGIN = `${SERVER_URL}/api/login`
+export const DELETE = `${SERVER_URL}/api/delete`

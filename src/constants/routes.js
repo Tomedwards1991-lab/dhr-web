@@ -9,5 +9,6 @@ export const Routes = {
     VIEW_DATASET:"/view-data-sets",
     VIEW_PDF:"/view-pdf",
     SEARCH:"/search",
+    ACCOUNT:"/account",
     DOC_VIEWER:"/doc-viewer"
 }

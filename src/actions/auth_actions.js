@@ -16,6 +16,10 @@ export async function login(email, password) {
 
 }
 
+export async function deleteUser(user) {
+    return await authService.deleteUser(user)
+}
+
 export async function logout() {
     store.dispatch({type: LOGOUT})
 }

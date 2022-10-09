@@ -19,6 +19,7 @@ import DataSet from "./components/DataSets/DataSet";
 import viewPDF from "./components/PDFViewer/viewPDF";
 import Search from "./components/Search/Search";
 import DocumentViewer from "./components/DocumentViewer/DocumentViewer";
+import Account from "./components/Account/Account";
 
 
 
@@ -82,6 +83,11 @@ class App extends React.Component{
                                 isPrivate ={true}
                                 path={Routes.DOC_VIEWER}
                                 component={DocumentViewer}
+                            />
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.ACCOUNT}
+                                component={Account}
                             />
                             <RouteWrapper
                                 isPrivate ={true}
