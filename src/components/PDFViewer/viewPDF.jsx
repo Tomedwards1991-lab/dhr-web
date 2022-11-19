@@ -8,7 +8,7 @@ import Barking from '../../resources/Barking.pdf';
 import Birmingham from '../../resources/Birmingham.pdf';
 import Basildon from '../../resources/Basildon.pdf';
 
-import PDFViewer from 'pdf-viewer-reactjs'
+//import PDFViewer from 'pdf-viewer-reactjs'
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 
@@ -69,23 +69,7 @@ class viewPDF extends React.Component {
                 <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
                 <br/>
                 <br/>
-                <PDFViewer
-                    navigation ={{
-                        css: {
-                            previousPageBtn:  "fa-arrow-left fa",
-                            nextPageBtn:  "fa-arrow-right fa",
-                            rotateLeftBtn:  "fa-undo fa",
-                            rotateRightBtn:  "fa-redo fa",
-                            resetRotationBtn:  "fa-sync fa",
-                        }
-                    }}
-                    document={{
-                        url: this.getPDF()
-                      //  url:"https://arxiv.org/pdf/2010.14584.pdf"
 
-                    }}
-                    hideZoom={true}
-                />
             </div>
         )
     }

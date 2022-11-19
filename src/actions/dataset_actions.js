@@ -38,6 +38,10 @@ export async function addFileToDataset(form) {
     return await reportsService.addFileToDataset(form)
 }
 
+export async function getFile(filename, saveName){
+    return await reportsService.getFileByName(filename, saveName)
+}
+
 export async function fetchSelectedDatasetFiles(dataSetId) {
 
     return await reportsService.fetchSelectedDatasetFiles(dataSetId).then((res) => {
