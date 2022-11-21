@@ -64,7 +64,6 @@ class DataSet extends React.Component {
 
     onConfirmAddModal = () => {
 
-        console.log(this.state)
         let form = {
             datasetId: this.props.selectedDataset,
             title: this.state.title,
@@ -75,8 +74,6 @@ class DataSet extends React.Component {
             organisation: this.state.organisation
         }
 
-        console.log(form)
-
         addFileToDataset(form).then(r => {
             fetchSelectedDatasetFiles(this.props.selectedDataset).then(r => {
             })
@@ -85,20 +82,6 @@ class DataSet extends React.Component {
 
     }
 
-
-    changeHandler = (evt) => {
-        console.log(evt.target.files[0])
-        let file = evt.target.value.split("\\");
-        file = file[file.length - 1]
-
-        this.setState({ selectedFile: evt.target.files[0] });
-
-
-      /*  this.setState({
-            selectedFileName: file
-        }) */
-
-    }
 
     getTitle = (blank) => {
         for (let i in this.props.datasets) {

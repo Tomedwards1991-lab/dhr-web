@@ -1,18 +1,11 @@
 import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
-import samplePDF from '../../resources/dummy.pdf';
-import DHR2 from '../../resources/DHR2.pdf';
-import Brent from '../../resources/Brent.pdf';
-import Barking from '../../resources/Barking.pdf';
-import Birmingham from '../../resources/Birmingham.pdf';
-import Basildon from '../../resources/Basildon.pdf';
 
 //import PDFViewer from 'pdf-viewer-reactjs'
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import DownloadBtn from "../shared/DownloadBtn";
-import {selectedDatasetFile} from "../../reducers/dataset_reducer";
 
 
 class viewPDF extends React.Component {
@@ -23,25 +16,6 @@ class viewPDF extends React.Component {
         pageNumber: 1,
         setPageNumber: 1,
     }
-
-
-    getPDF = () => {
-            switch(this.props.selectedDataset) {
-                case 1:
-                    return DHR2
-                case 2:
-                    return Brent
-                case 3:
-                    return Barking
-                case 4:
-                    return Birmingham
-                case 5:
-                    return Basildon
-                default:
-                    return samplePDF
-            }
-    }
-
 
     docviewer = () => {
         history.push(Routes.DOC_VIEWER)
@@ -90,9 +64,6 @@ class viewPDF extends React.Component {
 
                 &nbsp;
                 <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
-                <br/>
-                <br/>
-
             </div>
         )
     }
