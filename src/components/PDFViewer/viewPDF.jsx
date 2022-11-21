@@ -11,6 +11,8 @@ import Basildon from '../../resources/Basildon.pdf';
 //import PDFViewer from 'pdf-viewer-reactjs'
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
+import DownloadBtn from "../shared/DownloadBtn";
+import {selectedDatasetFile} from "../../reducers/dataset_reducer";
 
 
 class viewPDF extends React.Component {
@@ -49,7 +51,6 @@ class viewPDF extends React.Component {
         let name = ""
 
         for(let i in this.props.datasets){
-            console.log(i)
             if(this.props.datasets[i].id === this.props.selectedDataset){
 
                 name = this.props.datasets[i].title
@@ -59,13 +60,35 @@ class viewPDF extends React.Component {
         return name
     }
 
+    getFileToDownload = () => {
+        for(let i = 0; i< this.props.selectedDatasetFiles.length; i++){
+            if(this.props.selectedDatasetFiles[i].id === this.props.selectedDatasetFile){
+                return this.props.selectedDatasetFiles[i].fileLocation
+            }
+        }
+    }
+
+    getFileName = () => {
+        for(let i = 0; i< this.props.selectedDatasetFiles.length; i++){
+            if(this.props.selectedDatasetFiles[i].id === this.props.selectedDatasetFile){
+                return this.props.selectedDatasetFiles[i].title
+            }
+        }
+    }
+
     render() {
         const {t} = this.props;
 
         return (
             <div className="pdf-container">
                 <h1>{this.getTitle()}</h1>
-                <a href={this.getPDF()} download>Click to download</a> &nbsp;
+
+                <DownloadBtn
+                    fileName = {this.getFileToDownload()}
+                    saveName = {this.getFileName()}
+                />
+
+                &nbsp;
                 <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
                 <br/>
                 <br/>
@@ -77,8 +100,10 @@ class viewPDF extends React.Component {
 
 
 function mapStateToProps(state) {
+    console.log(state)
     return {
         selectedDatasetFiles: state.datasetFiles.data,
+        selectedDatasetFile: state.selectedDatasetFile.selectedFile,
         datasets: state.datasets.data,
         selectedDataset: state.selectedDataset.data
     }

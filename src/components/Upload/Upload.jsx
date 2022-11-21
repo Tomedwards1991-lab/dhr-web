@@ -71,6 +71,8 @@ class Upload extends React.Component {
             data.append('file', this.state.selectedFile[x])
         }
 
+        this.props.setFileName(this.state.selectedFile[0])
+
         data.append('username', this.props.userName);
 
 
@@ -83,6 +85,7 @@ class Upload extends React.Component {
         })
             .then(res => {
                 console.log(res.data.result)
+                this.props.fileUploadComplete(res.data.result)
             })
     }
 

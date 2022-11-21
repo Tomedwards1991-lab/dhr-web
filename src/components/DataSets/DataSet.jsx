@@ -4,11 +4,12 @@ import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
 import * as ReactDOM from "react-dom";
 import CenteredModal from "../shared/CenteredModal";
-import {fetchSelectedDatasetFiles, addFileToDataset, setSelectedDataSet} from "../../actions/dataset_actions";
+import {fetchSelectedDatasetFiles, addFileToDataset, setSelectedDataSet, setSelectedDatasetFile} from "../../actions/dataset_actions";
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import Upload from "../Upload/Upload";
 
 
 class DataSet extends React.Component {
@@ -19,11 +20,16 @@ class DataSet extends React.Component {
         dateOfPublication: 0,
         dateOfIncident:0,
         reportType: "",
-        organisation: ""
+        organisation: "",
+        fileLocation:"",
+        title:""
     }
 
-    selected = () => {
-        history.push(Routes.VIEW_PDF)
+    selected = (id) => {
+        setSelectedDatasetFile(id).then(r => {
+            console.log(r)
+            history.push(Routes.VIEW_PDF)
+        })
     }
 
     componentDidMount() {
@@ -61,10 +67,11 @@ class DataSet extends React.Component {
         console.log(this.state)
         let form = {
             datasetId: this.props.selectedDataset,
-            file: this.state.selectedFile,
+            title: this.state.title,
             dateOfIncident: this.state.dateOfIncident,
             dateOfPublication: this.state.dateOfPublication,
             reportType: this.state.reportType,
+            fileLocation: this.state.fileLocation,
             organisation: this.state.organisation
         }
 
@@ -109,6 +116,14 @@ class DataSet extends React.Component {
         })
     }
 
+    fileUploadComplete = (fileName) => {
+        this.setState({fileLocation: fileName.create_upload_file[0]})
+    }
+
+    setFileName = (file) => {
+        this.setState({title:file.name})
+    }
+
     onOrgChange = (evt) => {
         this.setState({
             organisation : evt.target.value
@@ -127,28 +142,28 @@ class DataSet extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.title}</div>
                 </div>,
             },
             {
                 name: t("date_of_publication"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfPublication.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("date_of_incident"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfIncident.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("type_of_report"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.reportType}</div>
                 </div>,
             },
@@ -164,6 +179,8 @@ class DataSet extends React.Component {
                 right: true,
             },
         ];
+
+
 
         return (
             <div>
@@ -222,10 +239,10 @@ class DataSet extends React.Component {
 
                         <br/>
                         <br/>
-                        <input type="file"
-                               name="file"
-                               accept="application/pdf"
-                               onChange={this.changeHandler}/>
+                        <Upload
+                            fileUploadComplete = {this.fileUploadComplete}
+                            setFileName = {this.setFileName}
+                        />
                     </div>
 
                 </CenteredModal>

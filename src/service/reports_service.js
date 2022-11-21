@@ -36,7 +36,7 @@ export async function getFileByName(fileName, saveName) {
 
         const link = document.createElement('a');
         link.href = href;
-        link.setAttribute('download', saveName + '.pdf');
+        link.setAttribute('download', saveName);
         document.body.appendChild(link);
         link.click();
 

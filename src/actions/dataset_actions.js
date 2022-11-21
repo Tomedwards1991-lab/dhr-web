@@ -7,7 +7,7 @@ import {
     FETCH_DATASETS_FILES_ERROR,
     FETCH_DATASETS_FILES_SUCCESS,
     FETCH_DATASETS_SUCCESS,
-    SELECT_DATASET
+    SELECT_DATASET, SELECT_DATASET_FILE
 } from "./actions"
 
 export async function fetchDatasetStats() {
@@ -40,6 +40,10 @@ export async function addFileToDataset(form) {
 
 export async function getFile(filename, saveName){
     return await reportsService.getFileByName(filename, saveName)
+}
+
+export async function setSelectedDatasetFile(datasetId){
+    store.dispatch({type: SELECT_DATASET_FILE, payload: datasetId})
 }
 
 export async function fetchSelectedDatasetFiles(dataSetId) {

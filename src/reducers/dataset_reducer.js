@@ -5,7 +5,7 @@ import {
     FETCH_DATASETS_FILES_ERROR,
     FETCH_DATASETS_FILES_SUCCESS,
     FETCH_DATASETS_SUCCESS,
-    SELECT_DATASET
+    SELECT_DATASET, SELECT_DATASET_FILE
 } from "../actions/actions";
 
 const statsInitialState = {
@@ -47,7 +47,6 @@ export function datasets(state = [], action) {
 export function datasetFiles(state = [], action){
     switch (action.type){
         case FETCH_DATASETS_FILES_SUCCESS: {
-            console.log("")
             return {...state, data: action.payload.data.result}
         }
         case FETCH_DATASETS_FILES_ERROR:{
@@ -66,5 +65,15 @@ export function selectedDataset(state = 0, action){
         default:
             return state
 
+    }
+}
+
+export function selectedDatasetFile(state = 0, action){
+    switch (action.type) {
+        case SELECT_DATASET_FILE: {
+            return {...state, selectedFile: action.payload}
+        }
+        default:
+            return state
     }
 }
