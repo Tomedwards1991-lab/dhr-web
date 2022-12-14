@@ -203,3 +203,192 @@ h5{
   margin-top: 15px;
 
 }
+
+.search {
+  width: 77%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+.search-by-theme{
+  width:20%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+.container{
+  width:1045px;
+  height:660px;
+  padding: 20px;
+}
+.list-item{
+  display: none;
+  background-color: #f1f1f1;
+  color: #000000;
+  padding: 12px 16px;
+  text-decoration: none;
+  width: 100%;
+  display: block;
+}
+.tags{
+  width: 10px;
+}
+.list-item:hover{
+  background-color: #dddddd;
+}
+.list-item-left{
+  background-color: #dddddd;
+  float:right;
+
+}
+.list{
+  box-sizing: border-box;
+  position:fixed;
+  top:80px;
+  left:30px;
+  width: 988px;
+  display: inline-block;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+}
+.document{
+  border: 1px solid gray;
+  padding: 8px;
+  text-align: justify;
+  letter-spacing: 3px;
+  height: 300px;
+  height: 300px;
+  overflow: scroll;
+  background: rgb(204,204,204);
+  width: 1000px;
+}
+
+
+.theme-one{
+  background-color:#F4D03F;
+  background-image: linear-gradient(to right, #F4D03F 0%, #F4D03F 100%);
+}
+.theme-two{
+  background-color:#58D68D;
+  background-image: linear-gradient(to right, #58D68D 0%, #58D68D 100%);
+}
+.theme-three{
+  background-color:#D35400;
+  background-image: linear-gradient(to right, #D35400 0%, #D35400 100%);
+}
+.theme-four{
+  background-color:#8E44AD;
+  background-image: linear-gradient(to right, #8E44AD 0%, #8E44AD 100%);
+}
+.theme-five{
+  background-color:#C0392B;
+  background-image: linear-gradient(to right, #C0392B 0%, #C0392B 100%);
+}
+button {
+  background-color: #00b9b9;
+  border: none;
+  color: #FFFFFF;
+  padding: 15px 30px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin-top: 10px;
+}
+button:disabled, button[disabled] {
+  background-color: #f1f1f1;
+  border: none;
+  color: #FFFFFF;
+  padding: 15px 30px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+.selected-button{
+  background-color: #005c5c;
+}
+.word-like-body {
+  background: rgb(204,204,204);
+  padding :50px;
+}
+page {
+  background: white;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 0.5cm;
+  box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}
+page[size="A4"] {
+  padding:50px;
+  width: 21cm;
+  height: 29.7cm;
+}
+page[size="A4"][layout="landscape"] {
+  width: 29.7cm;
+  height: 21cm;
+}
+@media print {
+  body, page {
+    margin: 0;
+    box-shadow: 0 0 0cm;
+  }
+  /* The container must be positioned relative: */
+  .custom-select {
+    position: relative;
+    font-family: Arial;
+  }
+
+  .custom-select select {
+    display: none; /*hide original SELECT element: */
+  }
+
+  .select-selected {
+    background-color: DodgerBlue;
+  }
+
+  /* Style the arrow inside the select element: */
+  .select-selected:after {
+    position: absolute;
+    content: "";
+    top: 14px;
+    right: 10px;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-color: #fff transparent transparent transparent;
+  }
+
+  /* Point the arrow upwards when the select box is open (active): */
+  .select-selected.select-arrow-active:after {
+    border-color: transparent transparent #fff transparent;
+    top: 7px;
+  }
+
+  /* style the items (options), including the selected item: */
+  .select-items div,.select-selected {
+    color: #ffffff;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+    cursor: pointer;
+  }
+
+  /* Style items (options): */
+  .select-items {
+    position: absolute;
+    background-color: DodgerBlue;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99;
+  }
+
+  /* Hide the items when the select box is closed: */
+  .select-hide {
+    display: none;
+  }
+
+  .select-items div:hover, .same-as-selected {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}

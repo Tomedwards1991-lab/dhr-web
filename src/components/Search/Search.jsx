@@ -101,7 +101,7 @@ class Search extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
             },
             {
                 name: t("date"),
@@ -114,42 +114,42 @@ class Search extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
                     <div style={{fontWeight: 700}}>{row.title}</div>
                 </div>,
             },
             {
                 name: t("date_of_publication"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfPublication.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("date_of_incident"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfIncident.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("type_of_report"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
                     <div style={{fontWeight: 700}}>{row.reportType}</div>
                 </div>,
             },
             {
                 name: t("organisation"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
                     <div style={{fontWeight: 700}}>{row.organisation}</div>
                 </div>,
             },
             {
                 name: t("relevance"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
                     <div style={{fontWeight: 700}}>{this.getPercent(row)} %</div>
                 </div>,
             },

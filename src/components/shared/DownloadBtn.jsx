@@ -13,7 +13,7 @@ class DownloadBtn extends React.Component {
         const { t } = this.props;
         return (
             <a
-                style = {{"text-decoration": "underline", "color": "#0d6efd"}}
+                style = {{textDecoration: "underline", "color": "#0d6efd"}}
                 onClick={() => {
                 getFile(this.props.fileName, this.props.saveName)
             }}> Click to download

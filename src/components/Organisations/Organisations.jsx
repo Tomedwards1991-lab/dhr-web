@@ -79,7 +79,6 @@ class Organisations extends React.Component {
                     columns={columns}
                     data={data}
                     selectableRows
-                    selectableRowsComponentProps={{ inkDisabled: true }}
                 />
 
                 {ReactDOM.createPortal(

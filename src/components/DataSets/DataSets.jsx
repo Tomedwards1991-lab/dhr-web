@@ -77,7 +77,7 @@ class DataSets extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
             },
             {
                 name: t("date"),

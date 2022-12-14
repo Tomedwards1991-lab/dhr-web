@@ -27,7 +27,6 @@ class DataSet extends React.Component {
 
     selected = (id) => {
         setSelectedDatasetFile(id).then(r => {
-            console.log(r)
             history.push(Routes.VIEW_PDF)
         })
     }
@@ -125,35 +124,35 @@ class DataSet extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.title}</div>
                 </div>,
             },
             {
                 name: t("date_of_publication"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfPublication.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("date_of_incident"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfIncident.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("type_of_report"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected(row.id)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selected(row.id)}}>
                     <div style={{fontWeight: 700}}>{row.reportType}</div>
                 </div>,
             },
             {
                 name: t("organisation"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", "text-decoration":"underline"}} onClick={() => {this.selected()}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selected()}}>
                     <div style={{fontWeight: 700}}>{row.organisation}</div>
                 </div>,
             },
@@ -173,7 +172,6 @@ class DataSet extends React.Component {
                     columns={columns}
                     data={data}
                     selectableRows
-                    selectableRowsComponentProps={{inkDisabled: true}}
                 />
 
                 {ReactDOM.createPortal(

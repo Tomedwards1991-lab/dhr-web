@@ -2,23 +2,53 @@ import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 
-//import PDFViewer from 'pdf-viewer-reactjs'
+import PDFViewer from 'pdf-viewer-reactjs'
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import DownloadBtn from "../shared/DownloadBtn";
+import axios from "axios";
+import {GET_FILE_BY_NAME} from "../../constants/api_paths";
 
 
 class viewPDF extends React.Component {
 
     state = {
         numPages: null,
-        setNumPages: null,
         pageNumber: 1,
-        setPageNumber: 1,
+        url:"",
+        href:"",
+        urlLoaded:false
     }
 
     docviewer = () => {
         history.push(Routes.DOC_VIEWER)
+    }
+
+    componentWillUnmount() {
+        URL.revokeObjectURL(this.state.href);
+    }
+
+    componentDidMount() {
+        axios({
+            url: GET_FILE_BY_NAME,
+            method: 'GET',
+            params: {
+                fileName: this.getFileToDownload()
+            },
+            responseType: 'blob',
+        }).then((response) => {
+            const href = URL.createObjectURL(response.data);
+            const link = document.createElement('a');
+            link.href = href;
+            link.setAttribute('download', "tempfile.pdf");
+            this.setState({
+                url:link,
+                href:href,
+                urlLoaded:true
+            })
+
+            return link
+        });
     }
 
     getTitle = () => {
@@ -64,6 +94,21 @@ class viewPDF extends React.Component {
 
                 &nbsp;
                 <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
+                {this.state.urlLoaded && <PDFViewer
+                    navigation ={{
+                        css: {
+                            previousPageBtn:  "fa-arrow-left fa",
+                            nextPageBtn:  "fa-arrow-right fa",
+                            rotateLeftBtn:  "fa-undo fa",
+                            rotateRightBtn:  "fa-redo fa",
+                            resetRotationBtn:  "fa-sync fa",
+                        }
+                    }}
+                    document={{
+                         url:this.state.url
+                    }}
+                    hideZoom={true}
+                />}
             </div>
         )
     }
@@ -71,7 +116,6 @@ class viewPDF extends React.Component {
 
 
 function mapStateToProps(state) {
-    console.log(state)
     return {
         selectedDatasetFiles: state.datasetFiles.data,
         selectedDatasetFile: state.selectedDatasetFile.selectedFile,

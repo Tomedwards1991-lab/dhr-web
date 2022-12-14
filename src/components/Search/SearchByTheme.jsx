@@ -19,7 +19,27 @@ class SearchByTheme extends React.Component {
             'SQ': 'Aggression',
             'AR': 'Child Safeguarding',
             'HY': 'Mental Health Issues',
-            'EU': 'Substance Misuse'
+            'EU': 'Substance Misuse',
+            "aa" : 'Failures and Missed Opportunities',
+            "ab" : 'Reports, Assessments, etc',
+            "ac" : 'Perpetrator',
+            "ad" : 'Health Practicioners',
+            "ae" : 'Aggression',
+            "af" : 'Substance Misuse',
+            "ag" : 'Domestic Violence',
+            "ah" : 'Safeguarding',
+            "ai" : 'Police Contact',
+            "aj" : 'Offending History',
+            "ak" : 'Social Services',
+            "al" : 'Educational Institutions',
+            "am" : 'Review Subject',
+            "an" : 'Vulnerabilities',
+            "ao" : 'Housing Concerns',
+            "ap" : 'Breakdown in Family Relationships',
+            "aq" : 'Financial Issues',
+            "ar" : 'Victim Support',
+            "as" : 'CAMHS',
+            "at" : 'Alcohol Misuse',
         };
 
 
