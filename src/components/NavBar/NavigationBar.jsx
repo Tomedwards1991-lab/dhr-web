@@ -21,7 +21,7 @@ class NavigationBar extends React.Component {
                 </Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar"/>
                 <Navbar.Collapse id="basic-navbar-nav">
-                    {window.location.pathname !== ROUTES.login || window.location.pathname !== ROUTES.register &&
+                    {window.location.pathname !== ROUTES.login && window.location.pathname !== ROUTES.register &&
                         <Nav className="ml-auto">
                             <Nav.Item>
                                 <Nav.Link onClick={() => {
