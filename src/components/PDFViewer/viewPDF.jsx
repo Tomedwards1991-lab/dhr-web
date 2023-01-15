@@ -93,7 +93,8 @@ class viewPDF extends React.Component {
                 />
 
                 &nbsp;
-                <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
+                { // <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
+                }
                 {this.state.urlLoaded && <PDFViewer
                     navigation ={{
                         css: {
