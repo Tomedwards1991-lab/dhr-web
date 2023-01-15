@@ -20,6 +20,7 @@ import viewPDF from "./components/PDFViewer/viewPDF";
 import Search from "./components/Search/Search";
 import DocumentViewer from "./components/DocumentViewer/DocumentViewer";
 import Account from "./components/Account/Account";
+import Register from "./components/Auth/Register";
 
 
 
@@ -38,6 +39,12 @@ class App extends React.Component{
                                 isPrivate ={false}
                                 path={Routes.LOGIN}
                                 component={AuthPage}
+                            />
+
+                            <RouteWrapper
+                                isPrivate={false}
+                                path = {Routes.REGISTER}
+                                component={Register}
                             />
 
                             <RouteWrapper

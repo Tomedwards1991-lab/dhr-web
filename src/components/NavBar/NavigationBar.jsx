@@ -6,46 +6,65 @@ import {withRouter} from "react-router-dom";
 import {withTranslation} from "react-i18next";
 import history from '../../helpers/history';
 import {logout} from "../../actions/auth_actions";
+import {authService as ROUTES} from "../../service/auth_service";
 
 
 class NavigationBar extends React.Component {
     render() {
         const {t} = this.props;
         return (
-                <Navbar expand="lg">
-                    <Navbar.Brand  onClick={() => {history.push(Routes.DASHBOARD)}}>
-                        <img width="250px" height="70px" src={WSRLogo} alt="WSR" />
-                    </Navbar.Brand>
-                    <Navbar.Toggle aria-controls="basic-navbar"/>
-                    <Navbar.Collapse id="basic-navbar-nav">
-                        {window.location.pathname !== "/login"  && <Nav className="ml-auto">
+            <Navbar expand="lg">
+                <Navbar.Brand onClick={() => {
+                    history.push(Routes.DASHBOARD)
+                }}>
+                    <img width="250px" height="70px" src={WSRLogo} alt="WSR"/>
+                </Navbar.Brand>
+                <Navbar.Toggle aria-controls="basic-navbar"/>
+                <Navbar.Collapse id="basic-navbar-nav">
+                    {window.location.pathname !== ROUTES.login || window.location.pathname !== ROUTES.register &&
+                        <Nav className="ml-auto">
                             <Nav.Item>
-                                <Nav.Link onClick={() => {history.push(Routes.DASHBOARD)}}>{t("dashboard")} </Nav.Link>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.DASHBOARD)
+                                }}>{t("dashboard")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                                <Nav.Link onClick={() => {history.push(Routes.DATA_SETS)}}>{t("datasets")} </Nav.Link>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.DATA_SETS)
+                                }}>{t("datasets")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                                <Nav.Link onClick={() => {history.push(Routes.ORGANISATIONS)}}>{t("organisations")} </Nav.Link>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.ORGANISATIONS)
+                                }}>{t("organisations")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                                <Nav.Link onClick={() => {history.push(Routes.GROUPS)}}>{t("groups")} </Nav.Link>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.GROUPS)
+                                }}>{t("groups")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                                <Nav.Link onClick={() => {history.push(Routes.ABOUT)}}>{t("about")} </Nav.Link>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.ABOUT)
+                                }}>{t("about")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                                <Nav.Link onClick={() => {history.push(Routes.ACCOUNT)}}>{t("account")} </Nav.Link>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.ACCOUNT)
+                                }}>{t("account")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                                <Nav.Link  onClick={() => {logout().then(() => {window.location.reload();});
+                                <Nav.Link onClick={() => {
+                                    logout().then(() => {
+                                        window.location.reload();
+                                    });
                                 }}>{t("logout")}</Nav.Link>
                             </Nav.Item>
-                        </Nav> }
-                    </Navbar.Collapse>
-                </Navbar>
+                        </Nav>}
+                </Navbar.Collapse>
+            </Navbar>
         )
     }
 }
 
-export default  withRouter(withTranslation()(NavigationBar));
+export default withRouter(withTranslation()(NavigationBar));

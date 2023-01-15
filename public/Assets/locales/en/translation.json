@@ -39,5 +39,8 @@
     "account" : "Account",
     "remove_account" : "Delete account and revoke access to the WSR",
     "delete" : "Delete",
-    "background" : "Background"
+    "background" : "Background",
+    "passwords-mismatch": "Passwords do not match",
+    "confirm-password": "Confirm password",
+    "register": "Register"
 }

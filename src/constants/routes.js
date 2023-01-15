@@ -10,5 +10,6 @@ export const Routes = {
     VIEW_PDF:"/view-pdf",
     SEARCH:"/search",
     ACCOUNT:"/account",
-    DOC_VIEWER:"/doc-viewer"
+    DOC_VIEWER:"/doc-viewer",
+    REGISTER:"/register"
 }

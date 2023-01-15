@@ -39,6 +39,8 @@
   "account" : "Cyfrif",
   "remove_account" : "Dileu cyfrif a dirymu mynediad i'r WSR",
   "delete" : "Dileu",
-  "background" : "Background"
-
+  "background" : "Background",
+  "passwords-mismatch": "Passwords do not match",
+  "confirm-password": "Confirm password",
+  "register": "Register"
 }
