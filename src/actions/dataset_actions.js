@@ -23,6 +23,10 @@ export async function fetchDatasetStats() {
 
 }
 
+export async  function fetchTagCloud() {
+    return await reportsService.fetchTagCloud()
+}
+
 export async function fetchDatasets() {
 
     return await reportsService.fetchDatasets().then((res) => {

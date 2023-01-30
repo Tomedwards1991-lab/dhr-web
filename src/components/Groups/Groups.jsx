@@ -94,7 +94,7 @@ class Groups extends React.Component {
                     selectableRows
                 />
 
-                {ReactDOM.createPortal(
+                {this.props.user.userRole === 1056 && ReactDOM.createPortal(
                     <div className="blue-button-container" onClick={this.onShowAddModal}>
                         <i className="add-new-button fa fa-plus"/>
                     </div>,domNode
@@ -149,6 +149,7 @@ class Groups extends React.Component {
 
 function mapStateToProps(state){
     return {
+        user: state.auth.data,
         groups: state.groups.data,
     }
 }

@@ -2,7 +2,7 @@ import {
     GET_DATASET_FILES,
     GET_DATASET_STATS,
     GET_DATASETS,
-    GET_FILE_BY_NAME,
+    GET_FILE_BY_NAME, GET_TAG_CLOUD,
     POST_DATASET,
     POST_FILE
 } from "../constants/api_paths"
@@ -11,6 +11,7 @@ import axios from "axios";
 export const reportsService = {
     fetchDatasetStats,
     fetchDatasets,
+    fetchTagCloud,
     createDataSet,
     addFileToDataset,
     getFileByName,
@@ -21,6 +22,10 @@ export async function fetchDatasetStats() {
 
     return await axios.get(GET_DATASET_STATS);
 
+}
+
+export async function  fetchTagCloud() {
+    return await axios.get(GET_TAG_CLOUD)
 }
 
 export async function getFileByName(fileName, saveName) {

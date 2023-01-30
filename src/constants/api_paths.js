@@ -1,6 +1,7 @@
 const SERVER_URL = process.env.REACT_APP_SERVER_API_URL
 
 export const GET_DATASET_STATS = `${SERVER_URL}/api/report-stats`
+export const GET_TAG_CLOUD = `${SERVER_URL}/api/tag-cloud`
 export const GET_DATASET_FILES = `${SERVER_URL}/api/dataset-files`
 export const GET_SEARCH_TERM = `${SERVER_URL}/api/search`
 export const GET_THEME_SEARCH = `${SERVER_URL}/api/theme-search`

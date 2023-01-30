@@ -2,8 +2,21 @@ import { TagCloud } from 'react-tagcloud'
 import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
+import {fetchTagCloud} from "../../actions/dataset_actions";
 
 class DashboardTagCloud extends React.Component {
+
+    state = {
+        tagCloud: []
+    }
+
+    async componentDidMount() {
+        await fetchTagCloud().then((res) => {
+            console.log(res.data.result.tag_cloud)
+
+            this.setState({tagCloud: res.data.result.tag_cloud})
+        })
+    }
 
     tagSelected = (tag) => {
         alert(tag.value)
@@ -28,7 +41,7 @@ class DashboardTagCloud extends React.Component {
                 <TagCloud
                     minSize={12}
                     maxSize={35}
-                    tags={data}
+                    tags={this.state.tagCloud}
                     onClick={tag =>  this.tagSelected(tag)}
                 />
             </div>

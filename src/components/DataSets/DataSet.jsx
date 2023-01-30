@@ -174,7 +174,7 @@ class DataSet extends React.Component {
                     selectableRows
                 />
 
-                {ReactDOM.createPortal(
+                {this.props.user.userRole === 1056 && ReactDOM.createPortal(
                     <div className="blue-button-container"
                          onClick={this.onShowAddModal}>
                         <i className="add-new-button fa fa-plus"/>
@@ -236,6 +236,7 @@ class DataSet extends React.Component {
 
 function mapStateToProps(state) {
     return {
+        user: state.auth.data,
         selectedDatasetFiles: state.datasetFiles.data,
         datasets: state.datasets.data,
         selectedDataset: state.selectedDataset.data
