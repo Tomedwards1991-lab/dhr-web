@@ -8,7 +8,7 @@ import NISBLogo from "../../resources/NISBLogoWhite.png"
 const Footer = () => (
     <div className="footer">
         <img style={{"marginRight":"10px"}}
-             width="900px"
+             width="90px"
              height="70px"
              src={WelshGov}
              alt="Welsh Government" />
