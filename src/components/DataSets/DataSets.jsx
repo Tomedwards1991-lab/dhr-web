@@ -8,6 +8,7 @@ import YearPicker from "react-year-picker";
 import {createDataSet, fetchDatasets, setSelectedDataSet} from "../../actions/dataset_actions";
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
+import {userRoleUtil} from "../../utils/userRoleUtil";
 
 class DataSets extends React.Component {
     state = {
@@ -96,7 +97,7 @@ class DataSets extends React.Component {
                     data={data}
                     selectableRows
                 />
-                {this.props.user.userRole === 1056 && ReactDOM.createPortal(
+                { userRoleUtil.isSuper(this.props.user.userRole) && ReactDOM.createPortal(
                     <div className="blue-button-container" onClick={this.onShowAddModal}>
                             <i className="add-new-button fa fa-plus"/>
                     </div>,domNode

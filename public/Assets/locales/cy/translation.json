@@ -42,5 +42,7 @@
   "background" : "Background",
   "passwords-mismatch": "Passwords do not match",
   "confirm-password": "Confirm password",
-  "register": "Register"
+  "register": "Register",
+  "download": "Click to download",
+  "documents": "Documents"
 }

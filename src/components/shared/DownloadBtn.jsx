@@ -2,6 +2,7 @@ import React from "react";
 import {withTranslation} from "react-i18next";
 import {connect} from "react-redux";
 import {getFile} from "../../actions/dataset_actions";
+import {userRoleUtil} from "../../utils/userRoleUtil";
 
 
 class DownloadBtn extends React.Component {
@@ -12,18 +13,22 @@ class DownloadBtn extends React.Component {
 
         const { t } = this.props;
         return (
-            <a
-                style = {{textDecoration: "underline", "color": "#0d6efd"}}
-                onClick={() => {
-                getFile(this.props.fileName, this.props.saveName)
-            }}> Click to download
-            </a>
+            <>
+                {userRoleUtil.isSuper(this.props.userRole) && <a
+                    style = {{textDecoration: "underline", "color": "#0d6efd"}}
+                    onClick={() => {
+                    getFile(this.props.fileName, this.props.saveName)
+                }}>
+                    {t("download")}
+                </a>}
+            </>
         )
     }
 }
 
 function mapStateToProps(state){
     return {
+        userRole: state.auth.data.userRole,
         userName: state.auth.data.userName
     }
 }

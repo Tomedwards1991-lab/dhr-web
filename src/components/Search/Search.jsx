@@ -2,7 +2,12 @@ import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
-import {setSelectedDataSet} from "../../actions/dataset_actions";
+import {
+    fetchSelectedDatasetFiles,
+    setSelectedDataSet,
+    setSelectedDatasetFile,
+    setSelectedDatasetFileandDataSetID
+} from "../../actions/dataset_actions";
 import {fetchDatasets, fetchDocuments} from "../../actions/search_actions"
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
@@ -11,25 +16,66 @@ import SearchByTheme from "./SearchByTheme";
 
 class Search extends React.Component {
     state = {
-        tab:1
+        tab:1,
+        subTab:1,
+        filteredDocumentsByName: [],
+        filteredDocumentsByTheme: []
     }
 
     componentDidMount() {
         fetchDatasets(this.props.searchTerm).then(r => {})
         fetchDocuments(this.props.themes).then(r => {})
+        this.filterDocumentsForThemeSearch()
+        this.filterDocumentsByName()
     }
 
 
     componentDidUpdate(prevProps, prevState, snapshot) {
         if(prevProps.searchTerm !== null && prevProps.searchTerm !== this.props.searchTerm){
             fetchDatasets(this.props.searchTerm).then(r => {})
+            this.filterDocumentsByName()
         }
         if(prevProps.themes !== null && prevProps.themes !== this.props.themes){
             fetchDocuments(this.props.themes).then(r => {})
         }
 
         if(prevProps.themes !== null && prevProps.themes !== this.props.themes){
+            this.filterDocumentsForThemeSearch()
         }
+    }
+
+    filterDocumentsByName = () => {
+
+        let filtereddata = [];
+        for(let i in  this.props.documents){
+
+            if(this.props.documents[i].title.toLowerCase().includes( this.props.searchTerm.toLowerCase())){
+                filtereddata.push(
+                    this.props.documents[i]
+                )
+            }
+        }
+
+        this.setState({
+            filteredDocumentsByName: filtereddata
+        })
+    }
+
+    filterDocumentsForThemeSearch = () => {
+        let filtereddata = [];
+
+        for(let i in  this.props.documents){
+            if(this.getPercent(this.props.documents[i]) > 0){
+                filtereddata.push(
+                    this.props.documents[i]
+                )
+            }
+        }
+
+        this.setState({
+            filteredDocumentsByTheme: filtereddata
+        })
+
     }
 
     selected = (id) => {
@@ -37,27 +83,13 @@ class Search extends React.Component {
         history.push(Routes.VIEW_DATASET)
     }
 
-    selectedDoc = (row) => {
-        let gotoPDF = 0;
-        if(row.id === 1){
-            gotoPDF = 5
-        }
-        if(row.id === 2){
-            gotoPDF = 4
-        }
-        if(row.id === 3){
-            gotoPDF = 3
-        }
-        if(row.id === 4){
-            gotoPDF = 2
-        }
-        if(row.id === 5){
-            gotoPDF = 1
-        }
 
-
-        setSelectedDataSet(gotoPDF)
-        history.push(Routes.VIEW_PDF)
+    selectedDoc =  async (datasetId, fileId) => {
+        await setSelectedDatasetFileandDataSetID(datasetId, fileId).then(async r => {
+            await fetchSelectedDatasetFiles(datasetId).finally(r => {
+                history.push(Routes.VIEW_PDF)
+            })
+        })
     }
 
     getPercent = (row) => {
@@ -84,19 +116,6 @@ class Search extends React.Component {
     render() {
         const {t} = this.props;
 
-        const data = this.props.datasets
-        const docdata = this.props.documents
-
-        let filtereddata = [];
-
-        for(let i in  docdata){
-            if(this.getPercent(docdata[i]) > 0){
-                filtereddata.push(
-                    docdata[i]
-                )
-            }
-        }
-
         const columns = [
             {
                 name: t("title"),
@@ -114,43 +133,85 @@ class Search extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
                     <div style={{fontWeight: 700}}>{row.title}</div>
                 </div>,
             },
             {
                 name: t("date_of_publication"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfPublication.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("date_of_incident"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
                     <div style={{fontWeight: 700}}>{row.dateOfIncident.split("T")[0]}</div>
                 </div>,
             },
             {
                 name: t("type_of_report"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
                     <div style={{fontWeight: 700}}>{row.reportType}</div>
                 </div>,
             },
             {
                 name: t("organisation"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
                     <div style={{fontWeight: 700}}>{row.organisation}</div>
                 </div>,
             },
             {
                 name: t("relevance"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row)}}>
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
                     <div style={{fontWeight: 700}}>{this.getPercent(row)} %</div>
+                </div>,
+            },
+            {
+                sortable: false,
+                right: true,
+            },
+        ];
+
+        const documents = [
+            {
+                name: t("title"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
+                    <div style={{fontWeight: 700}}>{row.title}</div>
+                </div>,
+            },
+            {
+                name: t("date_of_publication"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
+                    <div style={{fontWeight: 700}}>{row.dateOfPublication.split("T")[0]}</div>
+                </div>,
+            },
+            {
+                name: t("date_of_incident"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
+                    <div style={{fontWeight: 700}}>{row.dateOfIncident.split("T")[0]}</div>
+                </div>,
+            },
+            {
+                name: t("type_of_report"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
+                    <div style={{fontWeight: 700}}>{row.reportType}</div>
+                </div>,
+            },
+            {
+                name: t("organisation"),
+                sortable: false,
+                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
+                    <div style={{fontWeight: 700}}>{row.organisation}</div>
                 </div>,
             },
             {
@@ -174,17 +235,27 @@ class Search extends React.Component {
                     {this.state.tab === 2 && <SearchByTheme/>}
                 </div>
                 <br/>
-                {this.state.tab === 1 && <DataTable
+
+                {this.state.tab === 1 && <div>
+                    <button className={this.state.subTab === 1 ? "tab-button selected" : "tab-button" } onClick={()=>{this.setState({subTab:1})}}>{t("datasets")}</button>
+                    <button className={this.state.subTab === 2 ? "tab-button selected" : "tab-button" }  style={{width:'50%'}} onClick={()=>{this.setState({subTab:2})}}>{t("documents")}</button>
+                </div>}
+
+
+                {this.state.tab === 1 && this.state.subTab === 1 && <DataTable
                     title={t("results")}
                     columns={columns}
-                    data={data}
-                    selectableRows
+                    data={this.props.datasets}
+                />}
+                {this.state.tab === 1 && this.state.subTab === 2 && <DataTable
+                    title={t("results")}
+                    columns={documents}
+                    data={this.state.filteredDocumentsByName}
                 />}
                 {this.state.tab === 2 && <DataTable
                     title={t("results")}
                     columns={dcolumns}
-                    data={filtereddata}
-                    selectableRows
+                    data={this.state.filteredDocumentsByTheme}
                 />}
             </div>
         )

@@ -10,6 +10,7 @@ import {Routes} from "../../constants/routes";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Upload from "../Upload/Upload";
+import {userRoleUtil} from "../../utils/userRoleUtil";
 
 
 class DataSet extends React.Component {
@@ -174,7 +175,7 @@ class DataSet extends React.Component {
                     selectableRows
                 />
 
-                {this.props.user.userRole === 1056 && ReactDOM.createPortal(
+                { userRoleUtil.isSuper(this.props.user.userRole) && ReactDOM.createPortal(
                     <div className="blue-button-container"
                          onClick={this.onShowAddModal}>
                         <i className="add-new-button fa fa-plus"/>
@@ -225,7 +226,6 @@ class DataSet extends React.Component {
                             setFileName = {this.setFileName}
                         />
                     </div>
-
                 </CenteredModal>
 
             </div>

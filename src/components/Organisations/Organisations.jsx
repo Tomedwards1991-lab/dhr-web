@@ -5,6 +5,8 @@ import DataTable from "react-data-table-component";
 import * as ReactDOM from "react-dom";
 import CenteredModal from "../shared/CenteredModal";
 import {addOrganisation, fetchOrganisations} from "../../actions/organisation_actions"
+import {userRoleUtil} from "../../utils/userRoleUtil";
+
 
 
 
@@ -81,7 +83,7 @@ class Organisations extends React.Component {
                     selectableRows
                 />
 
-                {this.props.user.userRole === 1056 &&ReactDOM.createPortal(
+                { userRoleUtil.isSuper(this.props.user.userRole) && ReactDOM.createPortal(
                     <div className="blue-button-container" onClick={this.onShowAddModal}>
                         <i className="add-new-button fa fa-plus"/>
                     </div>,domNode

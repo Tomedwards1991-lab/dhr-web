@@ -46,8 +46,14 @@ export async function getFile(filename, saveName){
     return await reportsService.getFileByName(filename, saveName)
 }
 
-export async function setSelectedDatasetFile(datasetId){
-    store.dispatch({type: SELECT_DATASET_FILE, payload: datasetId})
+
+export async function setSelectedDatasetFile(docId){
+    store.dispatch({type: SELECT_DATASET_FILE, payload: docId})
+}
+
+export async function setSelectedDatasetFileandDataSetID(datasetId, docId){
+    store.dispatch({type: SELECT_DATASET, payload: datasetId})
+    store.dispatch({type: SELECT_DATASET_FILE, payload: docId})
 }
 
 export async function fetchSelectedDatasetFiles(dataSetId) {
