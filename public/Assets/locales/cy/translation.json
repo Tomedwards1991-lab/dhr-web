@@ -44,5 +44,10 @@
   "confirm-password": "Confirm password",
   "register": "Register",
   "download": "Click to download",
-  "documents": "Documents"
+  "documents": "Documents",
+  "search_by_name": "Search By Title",
+  "search_by_year_of_publication": "Search By Year Of Publication",
+  "search_by_year_of_incident": "Search By Year Of Incident",
+  "search_by_report-type": "Search By Report Type",
+  "search_by_organisation": "Search By Organisation"
 }
