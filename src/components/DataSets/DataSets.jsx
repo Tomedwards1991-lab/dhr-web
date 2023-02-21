@@ -148,7 +148,6 @@ class DataSets extends React.Component {
 
 
 function mapStateToProps(state){
-    console.log(state)
     return {
         user: state.auth.data,
         datasets: state.datasets.data,

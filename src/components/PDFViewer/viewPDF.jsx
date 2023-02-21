@@ -21,7 +21,10 @@ class viewPDF extends React.Component {
     }
 
     docviewer = () => {
-        history.push(Routes.DOC_VIEWER)
+        console.log(this.getFileToDownload())
+        history.push({pathname:Routes.DOC_VIEWER, state:{
+                documentId: this.getFileToDownload()
+            }})
     }
 
     componentWillUnmount() {
@@ -93,8 +96,7 @@ class viewPDF extends React.Component {
                 />
 
                 &nbsp;
-                { // <button className={"btn btn-primary"} onClick={this.docviewer}> Document Viewer</button>
-                }
+                <button className={"btn btn-primary"} onClick={this.docviewer}>  {t("document_viewer")} </button>
                 {this.state.urlLoaded && <PDFViewer
                     navigation ={{
                         css: {

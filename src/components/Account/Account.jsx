@@ -19,8 +19,6 @@ class Account extends React.Component {
         return (
             <div className="card" style={{"width": "100%", "textAlign": "center", "padding": "20px"}}>
                 <h1> {t("account")}</h1>
-
-                {false && <NewDocumentViewer />}
                 <br/>
                 <p> {t("remove_account")} &nbsp; &nbsp; &nbsp;
                     <button style={{width: "10rem"}} className="btn btn-primary btn-block "
@@ -28,7 +26,6 @@ class Account extends React.Component {
                 </p>
                 <br/>
                 <br/>
-
             </div>
         )
     }

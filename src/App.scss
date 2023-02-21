@@ -218,8 +218,13 @@ h5{
 }
 .container{
   width:1045px;
-  height:660px;
+  height:900px;
   padding: 20px;
+}
+
+.doc-viewer-container{
+  text-align: center;
+  height: 925px;
 }
 .list-item{
   display: none;
@@ -252,14 +257,13 @@ h5{
 }
 .document{
   border: 1px solid gray;
-  padding: 8px;
-  text-align: justify;
+  padding: 1rem;
   letter-spacing: 3px;
-  height: 300px;
-  height: 300px;
+  height: 500px;
+  text-align: center;
   overflow: scroll;
   background: rgb(204,204,204);
-  width: 1000px;
+  width: 100%;
 }
 
 
@@ -318,6 +322,7 @@ button:disabled, button[disabled] {
 page {
   background: white;
   display: block;
+  padding: 1rem;
   margin: 0 auto;
   margin-bottom: 0.5cm;
   box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
