@@ -2,7 +2,6 @@ import React from "react";
 import DashboardTagCloud from "../TagCloud/DashboardTagCloud";
 import DashBoardStatsBox from "../StatsBox/DashBoardStatsBox";
 import DashBoardSearch from "../Search/DashBoardSearch";
-import DocumentViewer from "../DocumentViewer/DocumentViewer";
 import ThemeTagCloudPassages from "../TagCloud/ThemeTagCloudPassages";
 import ThemeTagCloudDocuments from "../TagCloud/ThemeTagCloudDocuments";
 

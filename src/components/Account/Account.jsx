@@ -2,7 +2,7 @@ import React from "react";
 import {logout, deleteUser} from "../../actions/auth_actions";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
-import NewDocumentViewer from "../DocumentViewer/NewDocumentViewer";
+import NewDocumentViewer from "../DocumentViewer/DocumentViewer";
 
 class Account extends React.Component {
     deleteAndLogout = () => {
