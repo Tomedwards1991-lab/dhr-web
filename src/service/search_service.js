@@ -7,9 +7,10 @@ export const searchService = {
 };
 
 export async function fetchDatasets(searchTerm) {
+
     return await axios.get(GET_SEARCH_TERM, {
         params: {
-            searchTerm: searchTerm
+            searchTerm: searchTerm.replace(/\s+/g, '%20')
         }
     })
 
