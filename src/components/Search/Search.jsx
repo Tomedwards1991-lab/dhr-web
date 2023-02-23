@@ -16,7 +16,7 @@ import SearchByTheme from "./SearchByTheme";
 
 class Search extends React.Component {
     state = {
-        tab:1,
+        tab:this.props.location?.state?.tab ?? 1,
         subTab:1,
         filteredDocumentsByName: [],
         filteredDocumentsByTheme: [],
@@ -36,13 +36,12 @@ class Search extends React.Component {
             fetchDatasets(this.props.searchTerm).then(r => {})
             this.filterDocumentsByName()
         }
-        if(prevProps.themes !== null && prevProps.themes !== this.props.themes){
+
+        if(prevProps.documents !== this.props.documents){
+           this.filterDocumentsForThemeSearch()
             fetchDocuments(this.props.themes).then(r => {})
         }
 
-        if(prevProps.themes !== null && prevProps.themes !== this.props.themes){
-            this.filterDocumentsForThemeSearch()
-        }
     }
 
     filterDocumentsByName = () => {
@@ -52,7 +51,6 @@ class Search extends React.Component {
         switch(this.state.filter) {
             case "name":
                 for(let i in  this.props.documents){
-                    console.log(this.props.documents[i])
                     if(this.props.documents[i].title.toLowerCase().includes( this.props.searchTerm.toLowerCase())){
                         filtereddata.push(
                             this.props.documents[i]
@@ -66,7 +64,6 @@ class Search extends React.Component {
                 break;
             case "incident-date":
                 for(let i in  this.props.documents){
-                    console.log(this.props.documents[i])
                     if(String(new Date(this.props.documents[i].dateOfIncident).getFullYear()).includes( this.props.searchTerm.toLowerCase())){
                         filtereddata.push(
                             this.props.documents[i]
@@ -80,7 +77,6 @@ class Search extends React.Component {
                 break;
             case "publication-date":
                 for(let i in  this.props.documents){
-                    console.log(this.props.documents[i])
                     if(String(new Date(this.props.documents[i].dateOfPublication).getFullYear()).includes( this.props.searchTerm.toLowerCase())){
                         filtereddata.push(
                             this.props.documents[i]
@@ -94,7 +90,6 @@ class Search extends React.Component {
                 break;
             case "organisation":
                 for(let i in  this.props.documents){
-                    console.log(this.props.documents[i])
                     if(this.props.documents[i].organisation.toLowerCase().includes( this.props.searchTerm.toLowerCase())){
                         filtereddata.push(
                             this.props.documents[i]
@@ -108,7 +103,6 @@ class Search extends React.Component {
                 break;
             case "report-type":
                 for(let i in  this.props.documents){
-                    console.log(this.props.documents[i])
                     if(this.props.documents[i].reportType.toLowerCase().includes( this.props.searchTerm.toLowerCase())){
                         filtereddata.push(
                             this.props.documents[i]
@@ -313,7 +307,7 @@ class Search extends React.Component {
                         buttonHidden = {true}
                         showFilters = {this.state.subTab === 2}
                     />}
-                    {this.state.tab === 2 && <SearchByTheme/>}
+                    {this.state.tab === 2 && <SearchByTheme  passedTags = {this.props.location?.state?.tab === 2 ? this.props.searchTerm : null} />}
                 </div>
                 <br/>
 

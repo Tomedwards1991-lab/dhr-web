@@ -11,7 +11,7 @@
     "password": "Password",
     "login": "Login",
     "logout": "Logout",
-    "tag_cloud": "Tag Cloud",
+    "tag_cloud": "Datasets",
     "download": "Click to download",
     "wsr_statistics": "WSR Statistics",
     "title": "Title",
@@ -73,5 +73,6 @@
     "document_viewer": "Document Viewer",
     "next": "Next",
     "previous": "Previous",
-    "tags": "Tags"
+    "tags": "Tags",
+    "theme_tag_cloud": "Themes"
 }

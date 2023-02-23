@@ -11,7 +11,7 @@
   "password": "Cyfrinair",
   "login": "Mewngofnodi",
   "logout": "allgofnodi",
-  "tag_cloud": "Cwmwl Tag",
+  "tag_cloud": "datasets",
   "wsr_statistics": "Ystadegau WSR",
   "title": "Teitl",
   "date": "Dyddiad",
@@ -73,5 +73,6 @@
   "document_viewer": "Document Viewer",
   "next": "Next",
   "previous": "Previous",
-  "tags": "Tags"
+  "tags": "Tags",
+  "theme_tag_cloud": "Themâu"
 }

@@ -3,6 +3,9 @@ import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 import {fetchTagCloud} from "../../actions/dataset_actions";
+import {setSearchTerm} from "../../actions/search_actions";
+import history from "../../helpers/history";
+import {Routes} from "../../constants/routes";
 
 class DashboardTagCloud extends React.Component {
 
@@ -12,28 +15,18 @@ class DashboardTagCloud extends React.Component {
 
     async componentDidMount() {
         await fetchTagCloud().then((res) => {
-            console.log(res.data.result.tag_cloud)
-
             this.setState({tagCloud: res.data.result.tag_cloud})
         })
     }
 
     tagSelected = (tag) => {
-        alert(tag.value)
+        setSearchTerm(tag.value).then(r =>
+            history.push(Routes.SEARCH)
+        )
     }
 
     render() {
         const {t} = this.props;
-
-        const data = [
-            { value: '2015', count: Math.floor(Math.random() * 100) },
-            { value: '2016', count: Math.floor(Math.random() * 100) },
-            { value: 'Adult Practice', count: Math.floor(Math.random() * 100) },
-            { value: 'Child Practice', count: Math.floor(Math.random() * 100) },
-            { value: 'Domestic Homicide', count: Math.floor(Math.random() * 100) },
-            { value: 'Mental Health', count: Math.floor(Math.random() * 100) },
-            { value: 'Review', count: Math.floor(Math.random() * 100) },
-        ]
 
         return (
             <div  className="Login card" style={{"width" : "400px", "textAlign": "center", "padding":"20px"}}>

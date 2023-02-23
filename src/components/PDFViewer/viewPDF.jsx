@@ -21,7 +21,6 @@ class viewPDF extends React.Component {
     }
 
     docviewer = () => {
-        console.log(this.getFileToDownload())
         history.push({pathname:Routes.DOC_VIEWER, state:{
                 documentId: this.getFileToDownload()
             }})

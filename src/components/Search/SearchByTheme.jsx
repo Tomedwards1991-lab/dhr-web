@@ -10,7 +10,7 @@ class SearchByTheme extends React.Component {
     }
 
     updateThemeSearch = (fields) => {
-        setThemeSearchTerm(fields).then(r => this.forceUpdate())
+        setThemeSearchTerm(fields)
     }
 
     themeOptions = () => {
@@ -24,11 +24,9 @@ class SearchByTheme extends React.Component {
             "ab" : 'Reports, Assessments, etc',
             "ac" : 'Perpetrator',
             "ad" : 'Health Practicioners',
-            "ae" : 'Aggression',
             "af" : 'Substance Misuse',
             "ag" : 'Domestic Violence',
             "ah" : 'Safeguarding',
-            "ai" : 'Police Contact',
             "aj" : 'Offending History',
             "ak" : 'Social Services',
             "al" : 'Educational Institutions',
@@ -53,7 +51,6 @@ class SearchByTheme extends React.Component {
         fields['themes'].push(selectedItem);
         fields['validLanguagesField'] = true;
         this.setState(fields);
-        this.updateThemeSearch({themes : []})
         this.updateThemeSearch(fields);
     }
 
@@ -69,7 +66,6 @@ class SearchByTheme extends React.Component {
     }
 
     render(){
-
         const { t } = this.props;
         return (
             <div  className="card" style={{"width" : "100%", "textAlign": "center", "padding":"20px"}}>
@@ -91,7 +87,6 @@ class SearchByTheme extends React.Component {
                     <div className='invalid-feedback'>
                         {t('themes')}
                     </div>
-
                 </div>
             </div>
         )
