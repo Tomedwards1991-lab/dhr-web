@@ -3,6 +3,7 @@ import {withTranslation} from "react-i18next";
 import {connect} from "react-redux";
 import CustomMultiSelect from "../shared/CustomMultiSelect";
 import {fetchDocuments, setThemeSearchTerm} from "../../actions/search_actions";
+import _ from "underscore";
 
 class SearchByTheme extends React.Component {
     state = {
@@ -11,7 +12,7 @@ class SearchByTheme extends React.Component {
 
     updateThemeSearch = (fields) => {
         setThemeSearchTerm(fields)
-        fetchDocuments(fields).then(r => {})
+        _.throttle(fetchDocuments(fields).then(r => {}) ,100)
     }
 
     themeOptions = () => {
