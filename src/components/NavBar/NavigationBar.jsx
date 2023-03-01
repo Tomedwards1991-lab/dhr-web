@@ -1,15 +1,26 @@
 import React from "react";
 import {Nav, Navbar} from "react-bootstrap";
 import WSRLogo from "../../resources/WSR-Logo.svg";
-import {Routes} from "../../constants/routes";
+import {Routes as ROUTES, Routes} from "../../constants/routes";
 import {withRouter} from "react-router-dom";
 import {withTranslation} from "react-i18next";
 import history from '../../helpers/history';
 import {logout} from "../../actions/auth_actions";
-import {authService as ROUTES} from "../../service/auth_service";
 
 
 class NavigationBar extends React.Component {
+
+    noNavBar = () => {
+        switch (window.location.pathname) {
+            case ROUTES.LOGIN:
+                return false
+            case ROUTES.REGISTER:
+                return false
+            default:
+                return true
+        }
+    }
+
     render() {
         const {t} = this.props;
         return (
@@ -21,7 +32,7 @@ class NavigationBar extends React.Component {
                 </Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar"/>
                 <Navbar.Collapse id="basic-navbar-nav">
-                    {window.location.pathname !== ROUTES.login && window.location.pathname !== ROUTES.register &&
+                    {this.noNavBar() &&
                         <Nav className="ml-auto">
                             <Nav.Item>
                                 <Nav.Link onClick={() => {
