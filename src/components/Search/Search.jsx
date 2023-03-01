@@ -39,7 +39,6 @@ class Search extends React.Component {
 
         if(prevProps.documents !== this.props.documents){
            this.filterDocumentsForThemeSearch()
-            fetchDocuments(this.props.themes).then(r => {})
         }
 
     }

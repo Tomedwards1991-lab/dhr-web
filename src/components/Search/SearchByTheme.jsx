@@ -2,7 +2,7 @@ import React from "react";
 import {withTranslation} from "react-i18next";
 import {connect} from "react-redux";
 import CustomMultiSelect from "../shared/CustomMultiSelect";
-import { setThemeSearchTerm} from "../../actions/search_actions";
+import {fetchDocuments, setThemeSearchTerm} from "../../actions/search_actions";
 
 class SearchByTheme extends React.Component {
     state = {
@@ -11,6 +11,7 @@ class SearchByTheme extends React.Component {
 
     updateThemeSearch = (fields) => {
         setThemeSearchTerm(fields)
+        fetchDocuments(fields).then(r => {})
     }
 
     themeOptions = () => {
@@ -52,6 +53,7 @@ class SearchByTheme extends React.Component {
         fields['validLanguagesField'] = true;
         this.setState(fields);
         this.updateThemeSearch(fields);
+
     }
 
     /**
