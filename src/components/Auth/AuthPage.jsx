@@ -16,7 +16,10 @@ class AuthPage extends React.Component {
     }
 
     setEmail = (e, InvalidMessage) => {
-        e.target.setCustomValidity(InvalidMessage );
+        let re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        if (!re.test(e.target.value) || e.target.value === "") {
+            e.target.setCustomValidity(InvalidMessage);
+        }
 
         this.setState({
             "email": e.target.value
@@ -34,6 +37,7 @@ class AuthPage extends React.Component {
     }
 
     handleSubmit = (event) => {
+        event.stopPropagation();
         event.preventDefault();
     }
 
@@ -83,8 +87,8 @@ class AuthPage extends React.Component {
                     <br/>
                     <br/>
                     {this.state.email === "" && this.props.auth.data !== undefined && this.props.auth.data.login === "LOGIN_ERROR" &&
-                    <h6 style={{textAlign: "center"}}
-                        className={"text-danger"}> {t("login_failed")} </h6>}
+                        <h6 style={{textAlign: "center"}}
+                            className={"text-danger"}> {t("login_failed")} </h6>}
                 </Form>
             </div>
         );
@@ -97,8 +101,6 @@ function mapStateToProps(state) {
     }
 }
 
-const matchDispatchToProps = {
-
-}
+const matchDispatchToProps = {}
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(AuthPage));

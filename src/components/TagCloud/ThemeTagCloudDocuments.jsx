@@ -34,7 +34,7 @@ class ThemeTagCloudDocuments extends React.Component {
             {key: 'hy', value: 'Mental Health Issues', count: 5 },
             {key: 'eu', value: 'Substance Misuse', count: 5 },
             {key: 'aa', value: 'Failures and Missed Opportunities', count: 5 },
-            {key: 'ab', value: 'FailReports, Assessments, etc', count: 5 },
+            {key: 'ab', value: 'File Reports, Assessments, etc', count: 5 },
             {key: 'ac', value: 'Perpetrator', count: 5 },
             {key: 'ad', value: 'Health Practicioners', count: 5 },
             {key: 'az', value: 'Substance Misuse', count: 5 },

@@ -222,9 +222,13 @@ h5{
   padding: 20px;
 }
 
+.tag-cloud-tag{
+  cursor: pointer !important;
+}
+
 .doc-viewer-container{
   text-align: center;
-  height: 925px;
+  padding: 20px;
 }
 .list-item{
   display: none;

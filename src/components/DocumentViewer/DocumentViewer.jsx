@@ -208,244 +208,242 @@ class DocumentViewer extends React.Component {
         return (
             <div className={"card"}>
                 <div className={"doc-viewer-container"}>
-                    <div className={"container"}>
-                        <div className="title">
-                            <h3>{this.state.selectedTitle}</h3>
-                            {this.state.selectedTitle === "" && <br/>}
-                        </div>
-                        <div className="tag-cloud">
-                            <h4>{t("tags")}: {this.getSelectedTags()}</h4>
-                        </div>
-                        <div className="document">
-                            <page size="A4">
-                                {this.state.paginatedData?.map((line, index) => (
-                                    <span className={this.highlightSentence(line.themes)} key={index}>{line.sentence}
-                                        <br/></span>
-                                ))}
-                            </page>
-                        </div>
+                    <div className="title">
+                        <h3>{this.state.selectedTitle}</h3>
+                        {this.state.selectedTitle === "" && <br/>}
+                    </div>
+                    <div className="tag-cloud">
+                        <h4>{t("tags")}: {this.getSelectedTags()}</h4>
+                    </div>
+                    <div className="document">
+                        <page size="A4">
+                            {this.state.paginatedData?.map((line, index) => (
+                                <span className={this.highlightSentence(line.themes)} key={index}>{line.sentence}
+                                    <br/></span>
+                            ))}
+                        </page>
+                    </div>
+                    <br/>
+                    <button disabled={this.state.pageNumber === 0} onClick={() => {
+                        this.prevPage()
+                    }}>
+                        {t("previous")}
+                    </button>
+                    &nbsp;
+                    <button disabled={this.state.pageNumber === this.pageCount()} onClick={() => {
+                        this.nextPage()
+                    }}>
+                        {t("next")}
+                    </button>
+                    <div className="themes">
                         <br/>
-                        <button disabled={this.state.pageNumber === 0} onClick={() => {
-                            this.prevPage()
-                        }}>
-                            {t("previous")}
+                        <h4>Themes:</h4>
+                        <button className={this.state.showThemeOne ? "selected-button" : ""}
+                                disabled={this.showButton(1)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeOne,
+                                    })
+                                }}>
+                            {t(this.state.themes[0].text)}
                         </button>
                         &nbsp;
-                        <button disabled={this.state.pageNumber === this.pageCount()} onClick={() => {
-                            this.nextPage()
-                        }}>
-                            {t("next")}
+                        <button className={this.state.showThemeTwo ? "selected-button" : ""}
+                                disabled={this.showButton(2)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeTwo: !this.state.showThemeTwo,
+                                    })
+                                }}>
+                            {t(this.state.themes[1].text)}
                         </button>
-                        <div className="themes">
-                            <br/>
-                            <h4>Themes:</h4>
-                            <button className={this.state.showThemeOne ? "selected-button" : ""}
-                                    disabled={this.showButton(1)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeOne,
-                                        })
-                                    }}>
-                                {t(this.state.themes[0].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeTwo ? "selected-button" : ""}
-                                    disabled={this.showButton(2)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeTwo: !this.state.showThemeTwo,
-                                        })
-                                    }}>
-                                {t(this.state.themes[1].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeThree ? "selected-button" : ""}
-                                    disabled={this.showButton(3)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeThree: !this.state.showThemeThree,
-                                        })
-                                    }}>
-                                {t(this.state.themes[2].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeFour ? "selected-button" : ""}
-                                    disabled={this.showButton(4)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeFour: !this.state.showThemeFour,
-                                        })
-                                    }}>
-                                {t(this.state.themes[3].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeFive ? "selected-button" : ""}
-                                    disabled={this.showButton(5)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeFive,
-                                        })
-                                    }}>
-                                {t(this.state.themes[4].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeSix ? "selected-button" : ""}
-                                    disabled={this.showButton(6)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeSix,
-                                        })
-                                    }}>
-                                {t(this.state.themes[5].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeSeven ? "selected-button" : ""}
-                                    disabled={this.showButton(7)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeSeven,
-                                        })
-                                    }}>
-                                {t(this.state.themes[6].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeEight ? "selected-button" : ""}
-                                    disabled={this.showButton(8)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeEight
-                                        })
-                                    }}>
-                                {t(this.state.themes[7].text)}
-                            </button>
-                            &nbsp;
+                        &nbsp;
+                        <button className={this.state.showThemeThree ? "selected-button" : ""}
+                                disabled={this.showButton(3)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeThree: !this.state.showThemeThree,
+                                    })
+                                }}>
+                            {t(this.state.themes[2].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeFour ? "selected-button" : ""}
+                                disabled={this.showButton(4)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeFour: !this.state.showThemeFour,
+                                    })
+                                }}>
+                            {t(this.state.themes[3].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeFive ? "selected-button" : ""}
+                                disabled={this.showButton(5)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeFive,
+                                    })
+                                }}>
+                            {t(this.state.themes[4].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeSix ? "selected-button" : ""}
+                                disabled={this.showButton(6)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeSix,
+                                    })
+                                }}>
+                            {t(this.state.themes[5].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeSeven ? "selected-button" : ""}
+                                disabled={this.showButton(7)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeSeven,
+                                    })
+                                }}>
+                            {t(this.state.themes[6].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeEight ? "selected-button" : ""}
+                                disabled={this.showButton(8)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeEight
+                                    })
+                                }}>
+                            {t(this.state.themes[7].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeNine ? "selected-button" : ""}
-                                    disabled={this.showButton(9)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeNine,
-                                        })
-                                    }}>
-                                {t(this.state.themes[8].text)}
-                            </button>
-                            &nbsp;
+                        <button className={this.state.showThemeNine ? "selected-button" : ""}
+                                disabled={this.showButton(9)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeNine,
+                                    })
+                                }}>
+                            {t(this.state.themes[8].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeTen ? "selected-button" : ""}
-                                    disabled={this.showButton(10)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeTen
-                                        })
-                                    }}>
-                                {t(this.state.themes[9].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeEleven ? "selected-button" : ""}
-                                    disabled={this.showButton(11)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeEleven
-                                        })
-                                    }}>
-                                {t(this.state.themes[10].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeTwelve ? "selected-button" : ""}
-                                    disabled={this.showButton(12)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeTwelve
-                                        })
-                                    }}>
-                                {t(this.state.themes[11].text)}
-                            </button>
-                            &nbsp;
+                        <button className={this.state.showThemeTen ? "selected-button" : ""}
+                                disabled={this.showButton(10)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeTen
+                                    })
+                                }}>
+                            {t(this.state.themes[9].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeEleven ? "selected-button" : ""}
+                                disabled={this.showButton(11)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeEleven
+                                    })
+                                }}>
+                            {t(this.state.themes[10].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeTwelve ? "selected-button" : ""}
+                                disabled={this.showButton(12)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeTwelve
+                                    })
+                                }}>
+                            {t(this.state.themes[11].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeThirteen ? "selected-button" : ""}
-                                    disabled={this.showButton(13)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeThirteen
-                                        })
-                                    }}>
-                                {t(this.state.themes[12].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeFourteen ? "selected-button" : ""}
-                                    disabled={this.showButton(14)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeFourteen
-                                        })
-                                    }}>
-                                {t(this.state.themes[13].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeFifteen ? "selected-button" : ""}
-                                    disabled={this.showButton(15)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeFifteen
-                                        })
-                                    }}>
-                                {t(this.state.themes[14].text)}
-                            </button>
-                            &nbsp;
+                        <button className={this.state.showThemeThirteen ? "selected-button" : ""}
+                                disabled={this.showButton(13)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeThirteen
+                                    })
+                                }}>
+                            {t(this.state.themes[12].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeFourteen ? "selected-button" : ""}
+                                disabled={this.showButton(14)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeFourteen
+                                    })
+                                }}>
+                            {t(this.state.themes[13].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeFifteen ? "selected-button" : ""}
+                                disabled={this.showButton(15)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeFifteen
+                                    })
+                                }}>
+                            {t(this.state.themes[14].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeSixteen ? "selected-button" : ""}
-                                    disabled={this.showButton(16)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeSixteen
-                                        })
-                                    }}>
-                                {t(this.state.themes[15].text)}
-                            </button>
-                            &nbsp;
-                            <button className={this.state.showThemeSeventeen ? "selected-button" : ""}
-                                    disabled={this.showButton(17)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeSeventeen
-                                        })
-                                    }}>
-                                {t(this.state.themes[16].text)}
-                            </button>
-                            &nbsp;
+                        <button className={this.state.showThemeSixteen ? "selected-button" : ""}
+                                disabled={this.showButton(16)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeSixteen
+                                    })
+                                }}>
+                            {t(this.state.themes[15].text)}
+                        </button>
+                        &nbsp;
+                        <button className={this.state.showThemeSeventeen ? "selected-button" : ""}
+                                disabled={this.showButton(17)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeSeventeen
+                                    })
+                                }}>
+                            {t(this.state.themes[16].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeEighteen ? "selected-button" : ""}
-                                    disabled={this.showButton(18)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeEighteen
-                                        })
-                                    }}>
-                                {t(this.state.themes[17].text)}
-                            </button>
-                            &nbsp;
+                        <button className={this.state.showThemeEighteen ? "selected-button" : ""}
+                                disabled={this.showButton(18)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeEighteen
+                                    })
+                                }}>
+                            {t(this.state.themes[17].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeNineteen ? "selected-button" : ""}
-                                    disabled={this.showButton(19)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeNineteen
-                                        })
-                                    }}>
-                                {t(this.state.themes[18].text)}
-                            </button>
-                            &nbsp;
+                        <button className={this.state.showThemeNineteen ? "selected-button" : ""}
+                                disabled={this.showButton(19)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeNineteen
+                                    })
+                                }}>
+                            {t(this.state.themes[18].text)}
+                        </button>
+                        &nbsp;
 
-                            <button className={this.state.showThemeTwenty ? "selected-button" : ""}
-                                    disabled={this.showButton(20)}
-                                    onClick={() => {
-                                        this.setState({
-                                            showThemeOne: !this.state.showThemeTwenty
-                                        })
-                                    }}>
-                                {t(this.state.themes[19].text)}
-                            </button>
-                        </div>
+                        <button className={this.state.showThemeTwenty ? "selected-button" : ""}
+                                disabled={this.showButton(20)}
+                                onClick={() => {
+                                    this.setState({
+                                        showThemeOne: !this.state.showThemeTwenty
+                                    })
+                                }}>
+                            {t(this.state.themes[19].text)}
+                        </button>
                     </div>
                 </div>
             </div>
