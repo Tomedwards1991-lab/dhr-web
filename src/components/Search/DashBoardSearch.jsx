@@ -15,17 +15,6 @@ class DashBoardSearch extends React.Component {
         this.props.setFilterValue(evt.currentTarget.value)
     }
 
-    getWidth = () => {
-        if (this.props.buttonHidden && !this.props.showFilters){
-            return "98%"
-        } else if (this.props.buttonHidden && this.props.showFilters){
-            return "75%"
-        } else {
-            return "88%"
-        }
-
-    }
-
     render(){
         const { t } = this.props;
         return (
@@ -33,9 +22,9 @@ class DashBoardSearch extends React.Component {
                 <h1> {t("search")}</h1>
                 <br/>
                 <div className="row">
-                    <input value={this.props.searchTerm} onChange={this.updateSearchTerm} type="text" id="lname" name="lname" style={{"width" : this.getWidth(), "marginRight" : "1%" , "marginLeft" : "1%" }} />
+                    <input className="col-sm" value={this.props.searchTerm} onChange={this.updateSearchTerm} type="text" id="lname" name="lname" />
 
-                    {this.props.buttonHidden && this.props.showFilters && <select onChange={this.onSelectChange} style = {{"width":"15rem"}} name="example">
+                    {this.props.buttonHidden && this.props.showFilters && <select className="col-4" onChange={this.onSelectChange} name="example">
                         <option value="name">{t("search_by_name")}</option>
                         <option value="publication-date">{t("search_by_year_of_publication")}</option>
                         <option value="incident-date">{t("search_by_year_of_incident")}</option>
