@@ -71,8 +71,8 @@
     "camhs":"CAMHS",
     "alcohol_misuse":"Alcohol Misuse",
     "document_viewer": "Document Viewer",
-    "next": "Next",
-    "previous": "Previous",
+    "next": "Next Page >",
+    "previous": "< Previous Page",
     "tags": "Tags",
     "theme_tag_cloud": "Themes"
 }

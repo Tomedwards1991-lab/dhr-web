@@ -59,11 +59,11 @@ class NavigationBar extends React.Component {
                                     history.push(Routes.ABOUT)
                                 }}>{t("about")} </Nav.Link>
                             </Nav.Item>
-                            <Nav.Item>
+                            { false && <Nav.Item>
                                 <Nav.Link onClick={() => {
                                     history.push(Routes.ACCOUNT)
                                 }}>{t("account")} </Nav.Link>
-                            </Nav.Item>
+                            </Nav.Item> }
                             <Nav.Item>
                                 <Nav.Link onClick={() => {
                                     logout().then(() => {

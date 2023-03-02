@@ -71,8 +71,8 @@
   "camhs":"CAMHS",
   "alcohol_misuse":"Alcohol Misuse",
   "document_viewer": "Gwyliwr Dogfen",
-  "next": "Nesaf",
-  "previous": "Blaenorol",
+  "next": "Nesaf >",
+  "previous": "< Blaenorol",
   "tags": "tagiau",
   "theme_tag_cloud": "Themâu"
 }
