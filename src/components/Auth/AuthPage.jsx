@@ -48,7 +48,7 @@ class AuthPage extends React.Component {
 
     handleLogin = () => {
         if (this.validateForm() && this.checkEmailIsValid()) {
-            login(this.state.email, md5(this.state.password)).then(() => {
+            login(this.state.email.toLowerCase(), md5(this.state.password)).then(() => {
                 history.push(Routes.DASHBOARD)
             })
         }

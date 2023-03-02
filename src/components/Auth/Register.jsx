@@ -62,8 +62,8 @@ class Register extends React.Component {
 
     handleRegister = () => {
         if (this.validateForm() && this.checkEmailIsValid()) {
-            register(this.state.email, md5(this.state.password)).then(() => {
-                login(this.state.email, md5(this.state.password)).then(() => {
+            register(this.state.email.toLowerCase(), md5(this.state.password)).then(() => {
+                login(this.state.email.toLowerCase(), md5(this.state.password)).then(() => {
                     history.push(Routes.DASHBOARD)
                 })
             })
