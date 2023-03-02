@@ -19,7 +19,7 @@ class DashBoardSearch extends React.Component {
         if (this.props.buttonHidden && !this.props.showFilters){
             return "98%"
         } else if (this.props.buttonHidden && this.props.showFilters){
-            return "78%"
+            return "75%"
         } else {
             return "88%"
         }

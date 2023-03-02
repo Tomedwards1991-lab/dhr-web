@@ -282,7 +282,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(5)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeFive,
+                                        showThemeFive: !this.state.showThemeFive,
                                     })
                                 }}>
                             {t(this.state.themes[4].text)}
@@ -292,7 +292,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(6)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeSix,
+                                        showThemeSix: !this.state.showThemeSix,
                                     })
                                 }}>
                             {t(this.state.themes[5].text)}
@@ -302,7 +302,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(7)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeSeven,
+                                        showThemeSeven: !this.state.showThemeSeven,
                                     })
                                 }}>
                             {t(this.state.themes[6].text)}
@@ -312,7 +312,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(8)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeEight
+                                        showThemeEight: !this.state.showThemeEight
                                     })
                                 }}>
                             {t(this.state.themes[7].text)}
@@ -323,7 +323,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(9)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeNine,
+                                        showThemeNine: !this.state.showThemeNine,
                                     })
                                 }}>
                             {t(this.state.themes[8].text)}
@@ -334,7 +334,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(10)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeTen
+                                        showThemeTen: !this.state.showThemeTen
                                     })
                                 }}>
                             {t(this.state.themes[9].text)}
@@ -344,7 +344,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(11)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeEleven
+                                        showThemeEleven: !this.state.showThemeEleven
                                     })
                                 }}>
                             {t(this.state.themes[10].text)}
@@ -354,7 +354,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(12)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeTwelve
+                                        showThemeTwelve: !this.state.showThemeTwelve
                                     })
                                 }}>
                             {t(this.state.themes[11].text)}
@@ -365,7 +365,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(13)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeThirteen
+                                        showThemeThirteen: !this.state.showThemeThirteen
                                     })
                                 }}>
                             {t(this.state.themes[12].text)}
@@ -375,7 +375,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(14)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeFourteen
+                                        showThemeFourteen: !this.state.showThemeFourteen
                                     })
                                 }}>
                             {t(this.state.themes[13].text)}
@@ -385,7 +385,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(15)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeFifteen
+                                        showThemeFifteen: !this.state.showThemeFifteen
                                     })
                                 }}>
                             {t(this.state.themes[14].text)}
@@ -396,7 +396,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(16)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeSixteen
+                                        showThemeSixteen: !this.state.showThemeSixteen
                                     })
                                 }}>
                             {t(this.state.themes[15].text)}
@@ -406,7 +406,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(17)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeSeventeen
+                                        showThemeSeventeen: !this.state.showThemeSeventeen
                                     })
                                 }}>
                             {t(this.state.themes[16].text)}
@@ -417,7 +417,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(18)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeEighteen
+                                        showThemeEighteen: !this.state.showThemeEighteen
                                     })
                                 }}>
                             {t(this.state.themes[17].text)}
@@ -428,7 +428,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(19)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeNineteen
+                                        showThemeNineteen: !this.state.showThemeNineteen
                                     })
                                 }}>
                             {t(this.state.themes[18].text)}
@@ -439,7 +439,7 @@ class DocumentViewer extends React.Component {
                                 disabled={this.showButton(20)}
                                 onClick={() => {
                                     this.setState({
-                                        showThemeOne: !this.state.showThemeTwenty
+                                        showThemeTwenty: !this.state.showThemeTwenty
                                     })
                                 }}>
                             {t(this.state.themes[19].text)}
