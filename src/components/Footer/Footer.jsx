@@ -1,9 +1,11 @@
 import React from "react";
 import {LanguageSelector} from "../LanguageSelector/LanguageSelector";
 import CardiffUniLogo from "../../resources/CardiffUniversityLogo.png"
-import HomeOfficeLogo from "../../resources/HomeOffice.svg"
 import WelshGov from "../../resources/Welsh_Government.svg"
 import NISBLogo from "../../resources/NISBLogoWhite.png"
+
+const VERSION = process.env.REACT_APP_VERSION
+
 
 const Footer = () => (
     <div className="footer">
@@ -21,6 +23,7 @@ const Footer = () => (
              height="70px"
              src={NISBLogo}
              alt="NISB" />
+        <span className={"ml-2"} style={{color:"#FFF"}}>Version : {VERSION}</span>
         <LanguageSelector />
     </div>
 );
