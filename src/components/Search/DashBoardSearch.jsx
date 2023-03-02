@@ -22,7 +22,7 @@ class DashBoardSearch extends React.Component {
                 <h1> {t("search")}</h1>
                 <br/>
                 <div className="row">
-                    <input className="col-8" value={this.props.searchTerm} onChange={this.updateSearchTerm} type="text" id="lname" name="lname" />
+                    <input className="col-sm" value={this.props.searchTerm} onChange={this.updateSearchTerm} type="text" id="lname" name="lname" />
 
                     {this.props.buttonHidden && this.props.showFilters && <select className="col-4" onChange={this.onSelectChange} name="example">
                         <option value="name">{t("search_by_name")}</option>
