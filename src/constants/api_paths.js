@@ -7,6 +7,7 @@ export const GET_SEARCH_TERM = `${SERVER_URL}/api/search`
 export const GET_THEME_SEARCH = `${SERVER_URL}/api/theme-search`
 export const GET_DATASETS = `${SERVER_URL}/api/datasets`
 export const GET_DOCUMENT_VIEWER_DATA = `${SERVER_URL}/api/reports`
+export const GET_SERVER_VERSION = `${SERVER_URL}/api/version`
 export const POST_DATASET = `${SERVER_URL}/api/create-dataset`
 export const GET_GROUPS = `${SERVER_URL}/api/groups`
 export const UPLOAD_FILE = `${SERVER_URL}/api/upload`

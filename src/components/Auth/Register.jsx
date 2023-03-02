@@ -7,6 +7,11 @@ import {withTranslation} from "react-i18next";
 import {Routes} from "../../constants/routes";
 import history from '../../helpers/history';
 import md5 from "md5";
+import axios from "axios";
+import {GET_SERVER_VERSION} from "../../constants/api_paths";
+
+
+const VERSION = process.env.REACT_APP_VERSION
 
 
 class Register extends React.Component {
@@ -14,7 +19,22 @@ class Register extends React.Component {
         email: "",
         password: "",
         passwordConfirmation: "",
-        passwordMismatch: false
+        passwordMismatch: false,
+        serverVersion: "0"
+    }
+
+    componentDidMount() {
+        this.getServerVersion()
+    }
+
+    getServerVersion = () => {
+        axios.get(GET_SERVER_VERSION)
+            .then(response => {
+                this.setState({
+                    serverVersion : response.data.result
+                })
+            })
+
     }
 
     setEmail = (e, InvalidMessage) => {
@@ -116,6 +136,10 @@ class Register extends React.Component {
                         <h6 style={{textAlign: "center"}}
                             className={"text-danger"}> {t("passwords-mismatch")} </h6>}
                 </Form>
+
+                <span style={{"textAlign": "center"}}>  App version: {VERSION} </span>
+                <span style={{"textAlign": "center"}}>  Server version: {this.state.serverVersion} </span>
+
             </div>
         );
     }
