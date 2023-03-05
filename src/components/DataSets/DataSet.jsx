@@ -4,7 +4,7 @@ import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
 import * as ReactDOM from "react-dom";
 import CenteredModal from "../shared/CenteredModal";
-import {fetchSelectedDatasetFiles, addFileToDataset, setSelectedDataSet, setSelectedDatasetFile} from "../../actions/dataset_actions";
+import {fetchSelectedDatasetFiles, addFileToDataset, setSelectedDatasetFile} from "../../actions/dataset_actions";
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import DatePicker from "react-datepicker";

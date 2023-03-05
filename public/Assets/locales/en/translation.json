@@ -49,6 +49,7 @@
     "background" : "Background",
     "passwords-mismatch": "Passwords do not match",
     "confirm-password": "Confirm password",
+    "upload": "Upload Your File ",
     "register": "Register",
     "failures_and_missed_opportunities":"Failures and Missed Opportunities",
     "reports_assessments_etc":"Reports, Assessments, etc",

@@ -97,7 +97,7 @@ class Upload extends React.Component {
                 <div className="row">
                     <div className="offset-md-3 col-md-6">
                         <div className="form-group files">
-                            <label>Upload Your File </label>
+                            <label>{t("upload")}</label>
                             <input type="file" className="form-control" multiple onChange={this.onChangeHandler}/>
                         </div>
                         <div className="form-group">
