@@ -5,7 +5,6 @@ import DataTable from "react-data-table-component";
 import {
     fetchSelectedDatasetFiles,
     setSelectedDataSet,
-    setSelectedDatasetFile,
     setSelectedDatasetFileandDataSetID
 } from "../../actions/dataset_actions";
 import {fetchDatasets, fetchDocuments} from "../../actions/search_actions"

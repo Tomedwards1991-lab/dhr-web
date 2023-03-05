@@ -1,7 +1,17 @@
-import { createStore } from 'redux'
+import {applyMiddleware, compose, createStore} from 'redux'
 import combinedReducers from './reducers/composed_reducers'
+import thunk from "redux-thunk";
+import {autoLogout} from "./utils/autoLogout";
 
-const store = createStore(combinedReducers)
+
+
+const enhancer = compose(
+    applyMiddleware(thunk),
+    applyMiddleware(thunk, autoLogout()),
+);
+
+const store = createStore(combinedReducers, {}, enhancer);
+
 
 export default store
 

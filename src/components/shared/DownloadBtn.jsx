@@ -14,13 +14,13 @@ class DownloadBtn extends React.Component {
         const { t } = this.props;
         return (
             <>
-                {userRoleUtil.isSuper(this.props.userRole) && <a
+                {userRoleUtil.isSuper(this.props.userRole) && <span
                     style = {{textDecoration: "underline", "color": "#0d6efd"}}
                     onClick={() => {
                     getFile(this.props.fileName, this.props.saveName)
                 }}>
                     {t("download")}
-                </a>}
+                </span>}
             </>
         )
     }
