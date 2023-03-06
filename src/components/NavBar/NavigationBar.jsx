@@ -28,7 +28,9 @@ class NavigationBar extends React.Component {
                 <Navbar.Brand onClick={() => {
                     history.push(Routes.DASHBOARD)
                 }}>
-                    <img width="250px" height="70px" src={WSRLogo} alt="WSR"/>
+                    <img width="250px" onClick={() => {
+                        history.push(Routes.DASHBOARD)
+                    }} height="70px" src={WSRLogo} alt="WSR"/>
                 </Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar"/>
                 <Navbar.Collapse id="basic-navbar-nav">
@@ -59,11 +61,12 @@ class NavigationBar extends React.Component {
                                     history.push(Routes.ABOUT)
                                 }}>{t("about")} </Nav.Link>
                             </Nav.Item>
-                            { false && <Nav.Item>
+                            {// DISABLED pending approval from WSR dev team
+                            false && <Nav.Item>
                                 <Nav.Link onClick={() => {
                                     history.push(Routes.ACCOUNT)
                                 }}>{t("account")} </Nav.Link>
-                            </Nav.Item> }
+                            </Nav.Item>}
                             <Nav.Item>
                                 <Nav.Link onClick={() => {
                                     logout().then(() => {
