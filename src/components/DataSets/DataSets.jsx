@@ -2,7 +2,6 @@ import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 import DataTable from "react-data-table-component";
-import * as ReactDOM from "react-dom";
 import CenteredModal from "../shared/CenteredModal";
 import YearPicker from "react-year-picker";
 import {createDataSet, fetchDatasets, setSelectedDataSet} from "../../actions/dataset_actions";
@@ -68,12 +67,8 @@ class DataSets extends React.Component {
     }
 
     render() {
-        let domNode = document.getElementById("new-btn")
-
         const {t} = this.props;
-
         const data = this.props.datasets
-
         const columns = [
             {
                 name: t("title"),
@@ -89,19 +84,19 @@ class DataSets extends React.Component {
         ];
 
         return (
-            <div>
+            <div className={"card"}>
                 <h1> {t("datasets")} </h1>
+                { userRoleUtil.isSuper(this.props.user.userRole) &&
+                    <div className="blue-button-container" onClick={this.onShowAddModal}>
+                        <i className="add-new-button fa fa-plus"/>
+                    </div>
+                }
                 <DataTable
                     title={t("datasets")}
                     columns={columns}
                     data={data}
                     selectableRows
                 />
-                { userRoleUtil.isSuper(this.props.user.userRole) && ReactDOM.createPortal(
-                    <div className="blue-button-container" onClick={this.onShowAddModal}>
-                            <i className="add-new-button fa fa-plus"/>
-                    </div>,domNode
-                )}
                 <CenteredModal title={t("add_new")}
                                show={this.state.showAddModal}
                                onHide={this.onHideAddModal}

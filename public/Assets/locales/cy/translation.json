@@ -60,6 +60,7 @@
   "safeguarding":"Safeguarding",
   "police_contact":"Police Contact",
   "offending_history":"Offending History",
+  "found":"Dod o hyd",
   "social_services":"Social Services",
   "educational_institutions":"Educational Institutions",
   "review_subject":"Review Subject",
@@ -75,5 +76,7 @@
   "upload": "Upload Your File ",
   "previous": "< Blaenorol",
   "tags": "tagiau",
-  "theme_tag_cloud": "Themâu"
+  "theme_tag_cloud": "Themâu",
+  "exit-full-screen": "Gadael Sgrin Lawn",
+  "full-screen": "Rhowch Sgrin Lawn"
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import {Nav, Navbar} from "react-bootstrap";
-import WSRLogo from "../../resources/WSR-Logo.svg";
+import WSRLogo from "../../resources/WSR-Logo.png";
 import {Routes as ROUTES, Routes} from "../../constants/routes";
 import {withRouter} from "react-router-dom";
 import {withTranslation} from "react-i18next";
@@ -24,7 +24,7 @@ class NavigationBar extends React.Component {
     render() {
         const {t} = this.props;
         return (
-            <Navbar expand="lg">
+            <Navbar expand="lg" style={{display: this.props.fullscreen.isFullScreen ? "none" : ""}}>
                 <Navbar.Brand onClick={() => {
                     history.push(Routes.DASHBOARD)
                 }}>
@@ -40,6 +40,11 @@ class NavigationBar extends React.Component {
                                 <Nav.Link onClick={() => {
                                     history.push(Routes.DASHBOARD)
                                 }}>{t("dashboard")} </Nav.Link>
+                            </Nav.Item>
+                            <Nav.Item>
+                                <Nav.Link onClick={() => {
+                                    history.push(Routes.SEARCH)
+                                }}>{t("search")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
                                 <Nav.Link onClick={() => {
@@ -80,5 +85,6 @@ class NavigationBar extends React.Component {
         )
     }
 }
+
 
 export default withRouter(withTranslation()(NavigationBar));

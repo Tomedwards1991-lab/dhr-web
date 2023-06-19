@@ -1,31 +1,47 @@
 import React from "react";
 import {LanguageSelector} from "../LanguageSelector/LanguageSelector";
 import CardiffUniLogo from "../../resources/CardiffUniversityLogo.png"
-import WelshGov from "../../resources/Welsh_Government.svg"
+import WelshGov from "../../resources/Welsh_Government.png"
 import NISBLogo from "../../resources/NISBLogoWhite.png"
+import {connect} from "react-redux";
+import {withTranslation} from "react-i18next";
 
 const VERSION = process.env.REACT_APP_VERSION
 
 
-const Footer = () => (
-    <div className="footer">
-        <img style={{"marginRight":"10px"}}
-             width="90px"
-             height="70px"
-             src={WelshGov}
-             alt="Welsh Government" />
-        <img style={{"marginRight":"10px"}}
-             width="70px"
-             height="70px"
-             src={CardiffUniLogo}
-             alt="Cardiff University" />
-        <img width="200px"
-             height="70px"
-             src={NISBLogo}
-             alt="NISB" />
-        <span className={"ml-2"} style={{color:"#FFF"}}>Version : {VERSION}</span>
-        <LanguageSelector />
-    </div>
-);
+class Footer extends React.Component {
 
-export default Footer;
+    render() {
+        return (
+            <div className="footer" style={{display: this.props.fullscreen.isFullScreen ? "none" : ""}}>
+                <img style={{"marginRight": "10px"}}
+                     width="90px"
+                     height="70px"
+                     src={WelshGov}
+                     alt="Cardiff University"/>
+                <img style={{"marginRight": "10px"}}
+                     width="70px"
+                     height="70px"
+                     src={CardiffUniLogo}
+                     alt="Cardiff University"/>
+                <img width="200px"
+                     height="70px"
+                     src={NISBLogo}
+                     alt="NISB"/>
+                <span className={"ml-2"} style={{color: "#FFF"}}>Version : {VERSION}</span>
+                <LanguageSelector/>
+            </div>
+        )
+    }
+}
+
+
+function mapStateToProps(state) {
+    return {
+        fullscreen: state.fullScreen
+    }
+}
+
+const matchDispatchToProps = {}
+
+export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Footer));

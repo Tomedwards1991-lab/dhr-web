@@ -7,8 +7,7 @@ import ThemeTagCloudDocuments from "../TagCloud/ThemeTagCloudDocuments";
 export const Dashboard = () => {
     return (
         <>
-            <DashBoardSearch/>
-            <div className="row"
+             <div className="row"
                  style={{"display": "flex", "justifyContent":"center"}}>
                 <div style={{"marginRight":"20px", "width": "630px"}}>
                 <DashBoardStatsBox />

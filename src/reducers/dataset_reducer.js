@@ -5,7 +5,7 @@ import {
     FETCH_DATASETS_FILES_ERROR,
     FETCH_DATASETS_FILES_SUCCESS,
     FETCH_DATASETS_SUCCESS,
-    SELECT_DATASET, SELECT_DATASET_FILE
+    SELECT_DATASET, SELECT_DATASET_FILE, SET_FULL_SCREEN
 } from "../actions/actions";
 
 const statsInitialState = {
@@ -67,6 +67,17 @@ export function selectedDataset(state = 0, action){
 
     }
 }
+
+export function fullScreen(state = {isFullScreen: false}, action){
+    switch (action.type) {
+        case SET_FULL_SCREEN: {
+            return {...state, isFullScreen: action.payload}
+        }
+        default:
+            return state
+    }
+}
+
 
 export function selectedDatasetFile(state = 0, action){
     switch (action.type) {

@@ -86,7 +86,7 @@ class viewPDF extends React.Component {
         const {t} = this.props;
 
         return (
-            <div className="pdf-container">
+            <div className="pdf-container" style={{marginTop:"8rem"}}>
                 <h1>{this.getTitle()}</h1>
 
                 <DownloadBtn

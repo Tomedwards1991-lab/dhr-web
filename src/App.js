@@ -21,6 +21,8 @@ import Search from "./components/Search/Search";
 import Account from "./components/Account/Account";
 import Register from "./components/Auth/Register";
 import DocumentViewer from "./components/DocumentViewer/DocumentViewer";
+import {connect} from "react-redux";
+import {withTranslation} from "react-i18next";
 
 
 
@@ -28,7 +30,9 @@ class App extends React.Component{
     render(){
         return (
             <Router history={history}>
-                        <NavigationBar />
+                        <NavigationBar
+                            fullscreen = {this.props.fullscreen}
+                        />
                         <Switch>
                             <RouteWrapper
                                 isPrivate ={true}
@@ -102,10 +106,20 @@ class App extends React.Component{
                                 component={NoMatch}
                             />
                         </Switch>
-                    <Footer/>
+                    <Footer
+                        fullscreen = {this.props.fullscreen}
+                    />
             </Router>
         );
     }
 }
 
-export default App;
+function mapStateToProps(state){
+    return {
+        fullscreen: state.fullScreen}
+}
+
+const matchDispatchToProps = {
+}
+
+export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(App));
