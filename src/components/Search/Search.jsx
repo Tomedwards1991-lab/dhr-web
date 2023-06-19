@@ -163,15 +163,22 @@ class Search extends React.Component {
 
         let matches = 0;
         let total = 0;
+        let noSearchThemes = 0
 
         for(let i in docThemes){
+            noSearchThemes = 0
             for(let j in searchThemes){
                 if(docThemes[i] === searchThemes[j]){
                     matches += 1
                 }
                     total += 1
+                    noSearchThemes += 1
 
             }
+        }
+
+        if(matches < noSearchThemes){
+            return 0.00
         }
 
         return !isNaN(matches/total * 100) ? (matches/total * 100).toFixed(2) : (0).toFixed(2)
@@ -316,17 +323,17 @@ class Search extends React.Component {
 
 
                 {this.state.tab === 1 && this.state.subTab === 1 && <DataTable
-                    title={t("results")}
+                    title={t("found") + " " + this.props.datasets.length + " " + t("results") }
                     columns={columns}
                     data={this.props.datasets}
                 />}
                 {this.state.tab === 1 && this.state.subTab === 2 && <DataTable
-                    title={t("results")}
+                    title={t("found") + " " + this.state.filteredDocumentsByName.length + " " + t("results") }
                     columns={documents}
                     data={this.state.filteredDocumentsByName}
                 />}
                 {this.state.tab === 2 && <DataTable
-                    title={t("results")}
+                    title={t("found") + " " + this.state.filteredDocumentsByTheme.length + " " + t("results") }
                     columns={dcolumns}
                     data={this.state.filteredDocumentsByTheme}
                 />}

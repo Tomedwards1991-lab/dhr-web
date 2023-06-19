@@ -3,6 +3,7 @@ import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
 import axios from "axios";
 import {GET_DOCUMENT_VIEWER_DATA} from "../../constants/api_paths";
+import {setFullScreen} from "../../actions/dataset_actions";
 
 class DocumentViewer extends React.Component {
 
@@ -206,7 +207,13 @@ class DocumentViewer extends React.Component {
         const {t} = this.props;
 
         return (
-            <div className={"card"}>
+            <div className={this.props.fullscreen.isFullScreen ? "fs-card card":"card"}>
+                <button onClick={() => {
+                    setFullScreen(!this.props.fullscreen.isFullScreen)
+                }}>
+                    {this.props.fullscreen.isFullScreen ?  t("exit-full-screen") : t("full-screen")}
+                </button>
+
                 <div className={"doc-viewer-container"}>
                     <div className="title">
                         <h3>{this.state.selectedTitle}</h3>
@@ -215,7 +222,7 @@ class DocumentViewer extends React.Component {
                     <div className="tag-cloud">
                         <h4>{t("tags")}: {this.getSelectedTags()}</h4>
                     </div>
-                    <div className="document">
+                    <div className="document" style={{height: this.props.fullscreen.isFullScreen ? "1100px ":""}}>
                         <page size="A4">
                             {this.state.paginatedData?.map((line, index) => (
                                 <span className={this.highlightSentence(line.themes)} key={index}>{line.sentence}
@@ -238,7 +245,7 @@ class DocumentViewer extends React.Component {
                     <div className="themes">
                         <br/>
                         <h4>Themes:</h4>
-                        <button className={this.state.showThemeOne ? "selected-button" : ""}
+                        <button className={this.state.showThemeOne ? "theme-one" : ""}
                                 disabled={this.showButton(1)}
                                 onClick={() => {
                                     this.setState({
@@ -248,7 +255,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[0].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeTwo ? "selected-button" : ""}
+                        <button className={this.state.showThemeTwo ? "theme-two" : ""}
                                 disabled={this.showButton(2)}
                                 onClick={() => {
                                     this.setState({
@@ -258,7 +265,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[1].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeThree ? "selected-button" : ""}
+                        <button className={this.state.showThemeThree ? "theme-three" : ""}
                                 disabled={this.showButton(3)}
                                 onClick={() => {
                                     this.setState({
@@ -268,7 +275,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[2].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeFour ? "selected-button" : ""}
+                        <button className={this.state.showThemeFour ? "theme-four" : ""}
                                 disabled={this.showButton(4)}
                                 onClick={() => {
                                     this.setState({
@@ -278,7 +285,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[3].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeFive ? "selected-button" : ""}
+                        <button className={this.state.showThemeFive ? "theme-five" : ""}
                                 disabled={this.showButton(5)}
                                 onClick={() => {
                                     this.setState({
@@ -288,7 +295,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[4].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeSix ? "selected-button" : ""}
+                        <button className={this.state.showThemeSix ? "theme-one" : ""}
                                 disabled={this.showButton(6)}
                                 onClick={() => {
                                     this.setState({
@@ -298,7 +305,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[5].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeSeven ? "selected-button" : ""}
+                        <button className={this.state.showThemeSeven ? "theme-two" : ""}
                                 disabled={this.showButton(7)}
                                 onClick={() => {
                                     this.setState({
@@ -308,7 +315,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[6].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeEight ? "selected-button" : ""}
+                        <button className={this.state.showThemeEight ? "theme-three" : ""}
                                 disabled={this.showButton(8)}
                                 onClick={() => {
                                     this.setState({
@@ -319,7 +326,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeNine ? "selected-button" : ""}
+                        <button className={this.state.showThemeNine ? "theme-four" : ""}
                                 disabled={this.showButton(9)}
                                 onClick={() => {
                                     this.setState({
@@ -330,7 +337,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeTen ? "selected-button" : ""}
+                        <button className={this.state.showThemeTen ? "theme-five" : ""}
                                 disabled={this.showButton(10)}
                                 onClick={() => {
                                     this.setState({
@@ -340,7 +347,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[9].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeEleven ? "selected-button" : ""}
+                        <button className={this.state.showThemeEleven ? "theme-one" : ""}
                                 disabled={this.showButton(11)}
                                 onClick={() => {
                                     this.setState({
@@ -350,7 +357,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[10].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeTwelve ? "selected-button" : ""}
+                        <button className={this.state.showThemeTwelve ? "theme-two" : ""}
                                 disabled={this.showButton(12)}
                                 onClick={() => {
                                     this.setState({
@@ -361,7 +368,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeThirteen ? "selected-button" : ""}
+                        <button className={this.state.showThemeThirteen ? "theme-three" : ""}
                                 disabled={this.showButton(13)}
                                 onClick={() => {
                                     this.setState({
@@ -371,7 +378,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[12].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeFourteen ? "selected-button" : ""}
+                        <button className={this.state.showThemeFourteen ? "theme-four" : ""}
                                 disabled={this.showButton(14)}
                                 onClick={() => {
                                     this.setState({
@@ -381,7 +388,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[13].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeFifteen ? "selected-button" : ""}
+                        <button className={this.state.showThemeFifteen ? "theme-five" : ""}
                                 disabled={this.showButton(15)}
                                 onClick={() => {
                                     this.setState({
@@ -392,7 +399,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeSixteen ? "selected-button" : ""}
+                        <button className={this.state.showThemeSixteen ? "theme-one" : ""}
                                 disabled={this.showButton(16)}
                                 onClick={() => {
                                     this.setState({
@@ -402,7 +409,7 @@ class DocumentViewer extends React.Component {
                             {t(this.state.themes[15].text)}
                         </button>
                         &nbsp;
-                        <button className={this.state.showThemeSeventeen ? "selected-button" : ""}
+                        <button className={this.state.showThemeSeventeen ? "theme-two" : ""}
                                 disabled={this.showButton(17)}
                                 onClick={() => {
                                     this.setState({
@@ -413,7 +420,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeEighteen ? "selected-button" : ""}
+                        <button className={this.state.showThemeEighteen ? "theme-three" : ""}
                                 disabled={this.showButton(18)}
                                 onClick={() => {
                                     this.setState({
@@ -424,7 +431,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeNineteen ? "selected-button" : ""}
+                        <button className={this.state.showThemeNineteen ? "theme-four" : ""}
                                 disabled={this.showButton(19)}
                                 onClick={() => {
                                     this.setState({
@@ -435,7 +442,7 @@ class DocumentViewer extends React.Component {
                         </button>
                         &nbsp;
 
-                        <button className={this.state.showThemeTwenty ? "selected-button" : ""}
+                        <button className={this.state.showThemeTwenty ? "theme-five" : ""}
                                 disabled={this.showButton(20)}
                                 onClick={() => {
                                     this.setState({
@@ -451,4 +458,12 @@ class DocumentViewer extends React.Component {
     }
 }
 
-export default connect()(withTranslation()(DocumentViewer));
+function mapStateToProps(state){
+    return {
+        fullscreen: state.fullScreen}
+}
+
+const matchDispatchToProps = {
+}
+
+export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DocumentViewer));

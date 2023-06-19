@@ -50,6 +50,7 @@
     "passwords-mismatch": "Passwords do not match",
     "confirm-password": "Confirm password",
     "upload": "Upload Your File ",
+    "found":"Found",
     "register": "Register",
     "failures_and_missed_opportunities":"Failures and Missed Opportunities",
     "reports_assessments_etc":"Reports, Assessments, etc",
@@ -75,5 +76,7 @@
     "next": "Next Page >",
     "previous": "< Previous Page",
     "tags": "Tags",
-    "theme_tag_cloud": "Themes"
+    "theme_tag_cloud": "Themes",
+    "exit-full-screen": "Exit Full Screen",
+    "full-screen": "Enter Full Screen"
 }

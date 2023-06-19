@@ -1,32 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8"/>
-        <link rel="icon"
-              href="%PUBLIC_URL%/favicon.ico"/>
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1"/>
-        <meta name="theme-color"
-              content="#000000"/>
-        <meta
-                name="description"
-                content="Web site created using create-react-app"
-        />
-        <link rel="apple-touch-icon"
-              href="%PUBLIC_URL%/apple-touch-icon.png"/>
-        <link rel="manifest"
-              href="%PUBLIC_URL%/manifest.json"/>
-        <link
-                rel="stylesheet"
-                href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
-                integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l"
-                crossorigin="anonymous"
-        />
-        <title>Wales Safeguarding Repository</title>
-    </head>
-    <body style="background-color: #EDEDED">
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <div id="new-btn"></div>
-    </body>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <meta name="theme-color"
+          content="#e94e1b"
+          media="(prefers-color-scheme: light)">
+    <meta name="theme-color"
+          content="#e94e1b"
+          media="(prefers-color-scheme: dark)">
+
+    <title>Wales Safeguarding Repository</title>
+
+    <link rel="icon" href="favicon.ico">
+
+    <!--<link
+      href="//fonts.googleapis.com/css?family=Poppins:300,400,500,600,700%7CRoboto:300,400,500,600,700"
+      rel="stylesheet"
+    />-->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!--<link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Roboto:300,400,500"
+    />-->
+    <script crossorigin src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.js"></script>
+
+</head>
+<body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div class="root" id="root"></div>
+<div id="layout-scripts-anchor"></div>
+<script>
+
+    // OnScroll event handler
+    const onScroll = () => {
+        const navbar = document.getElementById('kt_header')
+        if (!navbar) return;
+        // Get scroll value
+        const scroll = document.documentElement.scrollTop
+
+        // If scroll value is more than 0 - add class
+        if (scroll > 0) {
+            navbar.classList.add("kt-header-shadow");
+        } else {
+            navbar.classList.remove("kt-header-shadow")
+        }
+    }
+
+    const throttle = (func, limit) => {
+        let lastFunc
+        let lastRan
+        return function() {
+            const context = this
+            const args = arguments
+            if (!lastRan) {
+                func.apply(context, args)
+                lastRan = Date.now()
+            } else {
+                clearTimeout(lastFunc)
+                lastFunc = setTimeout(function() {
+                    if ((Date.now() - lastRan) >= limit) {
+                        func.apply(context, args)
+                        lastRan = Date.now()
+                    }
+                }, limit - (Date.now() - lastRan))
+            }
+        }
+    }
+
+    // Optional - throttling onScroll handler at 100ms
+    const throttledOnScroll = throttle(onScroll, 100)
+
+    // Use either onScroll or throttledOnScroll
+    window.addEventListener('scroll', throttledOnScroll)
+</script>
+</body>
 </html>

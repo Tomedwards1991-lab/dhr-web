@@ -7,7 +7,7 @@ import {
     FETCH_DATASETS_FILES_ERROR,
     FETCH_DATASETS_FILES_SUCCESS,
     FETCH_DATASETS_SUCCESS,
-    SELECT_DATASET, SELECT_DATASET_FILE
+    SELECT_DATASET, SELECT_DATASET_FILE, SET_FULL_SCREEN
 } from "./actions"
 
 export async function fetchDatasetStats() {
@@ -69,6 +69,10 @@ export async function fetchSelectedDatasetFiles(dataSetId) {
 
 export function setSelectedDataSet(id){
     store.dispatch({type: SELECT_DATASET, payload: id})
+}
+
+export function setFullScreen(isFullScreen){
+    store.dispatch({type: SET_FULL_SCREEN, payload: isFullScreen})
 }
 
 export async function createDataSet(form) {
