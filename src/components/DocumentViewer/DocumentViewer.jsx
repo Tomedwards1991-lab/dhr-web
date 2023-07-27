@@ -207,11 +207,11 @@ class DocumentViewer extends React.Component {
         const {t} = this.props;
 
         return (
-            <div className={this.props.fullscreen.isFullScreen ? "fs-card card":"card"}>
+            <div className={this.props.fullscreen.isFullScreen ? "fs-card card" : "card"}>
                 <button onClick={() => {
                     setFullScreen(!this.props.fullscreen.isFullScreen)
                 }}>
-                    {this.props.fullscreen.isFullScreen ?  t("exit-full-screen") : t("full-screen")}
+                    {this.props.fullscreen.isFullScreen ? t("exit-full-screen") : t("full-screen")}
                 </button>
 
                 <div className={"doc-viewer-container"}>
@@ -222,7 +222,7 @@ class DocumentViewer extends React.Component {
                     <div className="tag-cloud">
                         <h4>{t("tags")}: {this.getSelectedTags()}</h4>
                     </div>
-                    <div className="document" style={{height: this.props.fullscreen.isFullScreen ? "1100px ":""}}>
+                    <div className="document" style={{height: this.props.fullscreen.isFullScreen ? "1100px " : ""}}>
                         <page size="A4">
                             {this.state.paginatedData?.map((line, index) => (
                                 <span className={this.highlightSentence(line.themes)} key={index}>{line.sentence}
@@ -458,12 +458,12 @@ class DocumentViewer extends React.Component {
     }
 }
 
-function mapStateToProps(state){
+function mapStateToProps(state) {
     return {
-        fullscreen: state.fullScreen}
+        fullscreen: state.fullScreen
+    }
 }
 
-const matchDispatchToProps = {
-}
+const matchDispatchToProps = {}
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DocumentViewer));
