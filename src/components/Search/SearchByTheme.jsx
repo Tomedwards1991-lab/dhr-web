@@ -76,7 +76,7 @@ class SearchByTheme extends React.Component {
                 <br/>
                 <div className='form-group'>
                     <input type='text' className='form-control' value={this.state.themes}
-                           name='languages' onChange={this.onInputChange} required hidden/>
+                           name='languages' onChange={this.onInputChange} readOnly required hidden/>
                     <CustomMultiSelect options={this.themeOptions()}
                                        selectedValues={this.state.themes}
                                        onSelect={this.onSelect}
