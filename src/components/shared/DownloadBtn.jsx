@@ -15,7 +15,7 @@ class DownloadBtn extends React.Component {
         return (
             <>
                 {userRoleUtil.isSuper(this.props.userRole) && <span
-                    style = {{textDecoration: "underline", "color": "#0d6efd"}}
+                    style = {{textDecoration: "underline", "cursor":"pointer", "color": "#0d6efd"}}
                     onClick={() => {
                     getFile(this.props.fileName, this.props.saveName)
                 }}>
