@@ -8,6 +8,7 @@ import {createDataSet, fetchDatasets, setSelectedDataSet} from "../../actions/da
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import {userRoleUtil} from "../../utils/userRoleUtil";
+import PropTypes from "prop-types";
 
 class DataSets extends React.Component {
     state = {
@@ -152,4 +153,8 @@ function mapStateToProps(state){
 const matchDispatchToProps = {
 }
 
+DataSets.propTypes = {
+    user: PropTypes.any,
+    datasets: PropTypes.object,
+}
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DataSets));

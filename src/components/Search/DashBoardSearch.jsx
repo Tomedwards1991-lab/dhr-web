@@ -4,6 +4,7 @@ import {connect} from "react-redux";
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import {setSearchTerm} from "../../actions/search_actions";
+import PropTypes from "prop-types";
 
 class DashBoardSearch extends React.Component {
 
@@ -47,6 +48,10 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+DashBoardSearch.propTypes = {
+    searchTerm: PropTypes.any
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DashBoardSearch));

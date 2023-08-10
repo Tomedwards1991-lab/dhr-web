@@ -12,6 +12,7 @@ import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
 import DashBoardSearch from "./DashBoardSearch";
 import SearchByTheme from "./SearchByTheme";
+import PropTypes from "prop-types";
 
 class Search extends React.Component {
     state = {
@@ -353,6 +354,13 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+Search.propTypes = {
+    datasets: PropTypes.object,
+    documents: PropTypes.object,
+    searchTerm: PropTypes.any,
+    themes: PropTypes.object,
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Search));

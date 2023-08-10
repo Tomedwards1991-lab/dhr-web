@@ -2,6 +2,7 @@ import React from "react";
 import {withTranslation} from "react-i18next";
 import {connect} from "react-redux";
 import {fetchDatasetStats} from "../../actions/dataset_actions";
+import PropTypes from "prop-types";
 
 class DashBoardStatsBox extends React.Component {
     state = {
@@ -49,6 +50,10 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+DashBoardStatsBox.propTypes = {
+    stats: PropTypes.any
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DashBoardStatsBox));

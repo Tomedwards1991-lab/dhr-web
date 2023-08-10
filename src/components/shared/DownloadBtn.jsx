@@ -3,6 +3,7 @@ import {withTranslation} from "react-i18next";
 import {connect} from "react-redux";
 import {getFile} from "../../actions/dataset_actions";
 import {userRoleUtil} from "../../utils/userRoleUtil";
+import PropTypes from "prop-types";
 
 
 class DownloadBtn extends React.Component {
@@ -34,6 +35,11 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+DownloadBtn.propTypes = {
+    userRole: PropTypes.number,
+    userName: PropTypes.string,
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DownloadBtn));

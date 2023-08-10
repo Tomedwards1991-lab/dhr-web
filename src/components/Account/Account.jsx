@@ -2,6 +2,7 @@ import React from "react";
 import {logout, deleteUser} from "../../actions/auth_actions";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
+import PropTypes from 'prop-types';
 
 class Account extends React.Component {
     deleteAndLogout = () => {
@@ -38,4 +39,7 @@ function mapStateToProps(state) {
 
 const matchDispatchToProps = {}
 
+Account.propTypes = {
+    user: PropTypes.any
+}
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Account));

@@ -1,6 +1,10 @@
 import React from "react";
 import {$$} from "../../helpers/translationHelper";
+import PropTypes from 'prop-types';
 
+About.propTypes = {
+
+}
 export const About = () => {
     return (
         <div style={{"paddingBottom": "10rem"}}>

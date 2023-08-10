@@ -4,6 +4,7 @@ import {connect} from "react-redux";
 import CustomMultiSelect from "../shared/CustomMultiSelect";
 import {fetchDocuments, setThemeSearchTerm} from "../../actions/search_actions";
 import _ from "underscore";
+import PropTypes from "prop-types";
 
 class SearchByTheme extends React.Component {
     state = {
@@ -103,6 +104,10 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+SearchByTheme.propTypes = {
+    themes: PropTypes.object,
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(SearchByTheme));

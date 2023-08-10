@@ -1,4 +1,5 @@
 import React from "react";
+import {LanguageSelector} from "../LanguageSelector/LanguageSelector";
 
 export const NoMatch = () => {
     return (
@@ -6,4 +7,7 @@ export const NoMatch = () => {
             <h1> 404 </h1>
         </div>
     )
+}
+
+NoMatch.propTypes = {
 }

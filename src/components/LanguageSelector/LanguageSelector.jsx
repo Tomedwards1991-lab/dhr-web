@@ -1,6 +1,7 @@
 import React from "react";
 import {$$} from "../../helpers/translationHelper";
 import i18n from "i18next";
+import PropTypes from "prop-types";
 
 export const LanguageSelector = () => {
     const languages = [
@@ -39,4 +40,7 @@ export const LanguageSelector = () => {
             </ul>
         </div>
     )
+}
+
+LanguageSelector.propTypes = {
 }

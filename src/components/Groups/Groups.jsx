@@ -6,6 +6,7 @@ import CenteredModal from "../shared/CenteredModal";
 import YearPicker from "react-year-picker";
 import {addGroups, fetchGroups} from "../../actions/group_actions";
 import {userRoleUtil} from "../../utils/userRoleUtil";
+import PropTypes from "prop-types";
 
 
 
@@ -152,6 +153,11 @@ function mapStateToProps(state){
     }
 }
 const matchDispatchToProps = {
+}
+
+Groups.propTypes = {
+    user: PropTypes.object,
+    groups: PropTypes.object
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Groups))
