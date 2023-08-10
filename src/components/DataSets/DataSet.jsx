@@ -10,6 +10,8 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Upload from "../Upload/Upload";
 import {userRoleUtil} from "../../utils/userRoleUtil";
+import {Dashboard} from "../Dashboard/Dashboard";
+import PropTypes from "prop-types";
 
 
 class DataSet extends React.Component {
@@ -240,4 +242,11 @@ function mapStateToProps(state) {
 
 const matchDispatchToProps = {}
 
+
+DataSet.propTypes = {
+    user: PropTypes.any,
+    setSelectedDatasetFile: PropTypes.object,
+    datasets: PropTypes.object,
+    selectedDataset: PropTypes.number
+}
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DataSet));

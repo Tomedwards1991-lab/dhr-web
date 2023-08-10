@@ -6,6 +6,7 @@ import {fetchTagCloud} from "../../actions/dataset_actions";
 import {setSearchTerm} from "../../actions/search_actions";
 import history from "../../helpers/history";
 import {Routes} from "../../constants/routes";
+import PropTypes from "prop-types";
 
 class DashboardTagCloud extends React.Component {
 
@@ -54,6 +55,10 @@ function mapStateToProps(state) {
 
 const matchDispatchToProps = {}
 
-
+DashboardTagCloud.propTypes = {
+    selectedDatasetFiles: PropTypes.any,
+    datasets: PropTypes.any,
+    selectedDataset: PropTypes.any,
+}
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DashboardTagCloud));
 

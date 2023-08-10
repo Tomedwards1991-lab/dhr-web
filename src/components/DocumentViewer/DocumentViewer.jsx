@@ -4,6 +4,7 @@ import {withTranslation} from "react-i18next";
 import axios from "axios";
 import {GET_DOCUMENT_VIEWER_DATA} from "../../constants/api_paths";
 import {setFullScreen} from "../../actions/dataset_actions";
+import PropTypes from "prop-types";
 
 class DocumentViewer extends React.Component {
 
@@ -464,6 +465,10 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+DocumentViewer.propTypes = {
+    fullscreen: PropTypes.bool,
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DocumentViewer));

@@ -9,6 +9,7 @@ import history from '../../helpers/history';
 import md5 from "md5";
 import axios from "axios";
 import {GET_SERVER_VERSION} from "../../constants/api_paths";
+import PropTypes from "prop-types";
 
 
 const VERSION = process.env.REACT_APP_VERSION
@@ -153,4 +154,7 @@ function mapStateToProps(state) {
 
 const matchDispatchToProps = {}
 
+Register.propTypes = {
+    auth: PropTypes.any
+}
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Register));

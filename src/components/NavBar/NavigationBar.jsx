@@ -6,6 +6,7 @@ import {withRouter} from "react-router-dom";
 import {withTranslation} from "react-i18next";
 import history from '../../helpers/history';
 import {logout} from "../../actions/auth_actions";
+import PropTypes from "prop-types";
 
 
 class NavigationBar extends React.Component {
@@ -84,6 +85,9 @@ class NavigationBar extends React.Component {
             </Navbar>
         )
     }
+}
+
+NavigationBar.propTypes = {
 }
 
 

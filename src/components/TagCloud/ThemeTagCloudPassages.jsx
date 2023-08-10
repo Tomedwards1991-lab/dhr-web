@@ -2,6 +2,7 @@ import { TagCloud } from 'react-tagcloud'
 import React from "react";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
+import PropTypes from "prop-types";
 
 class ThemeTagCloudPassages extends React.Component {
 
@@ -142,6 +143,12 @@ function mapStateToProps(state) {
 
 const matchDispatchToProps = {}
 
+
+ThemeTagCloudPassages.propTypes = {
+    selectedDatasetFiles: PropTypes.any,
+    datasets: PropTypes.any,
+    selectedDataset: PropTypes.any,
+}
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(ThemeTagCloudPassages));
 
