@@ -65,7 +65,7 @@ class CenteredModal extends Component {
     }
 }
 
-SearchByTheme.propTypes = {
+CenteredModal.propTypes = {
     cancelBtnLabel: PropTypes.string,
     id: PropTypes.string,
     idFooter: PropTypes.string,
