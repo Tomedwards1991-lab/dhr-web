@@ -4,6 +4,7 @@ import {connect} from "react-redux";
 import {Progress} from 'reactstrap';
 import axios from "axios";
 import {UPLOAD_FILE} from "../../constants/api_paths";
+import PropTypes from "prop-types";
 
 
 class Upload extends React.Component {
@@ -124,6 +125,10 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+Upload.propTypes = {
+    userName: PropTypes.string
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Upload));

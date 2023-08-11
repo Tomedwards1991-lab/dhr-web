@@ -4,6 +4,7 @@ import {
 } from "react-bootstrap";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
+import PropTypes from "prop-types";
 
 class CenteredModal extends Component {
 
@@ -62,6 +63,18 @@ class CenteredModal extends Component {
             </Modal>
         );
     }
+}
+
+SearchByTheme.propTypes = {
+    cancelBtnLabel: PropTypes.string,
+    id: PropTypes.string,
+    idFooter: PropTypes.string,
+    dialogClassName: PropTypes.string,
+    children: PropTypes.any,
+    confirmBtnLabel: PropTypes.string,
+    confirmBtnClass: PropTypes.string,
+    onCancel: PropTypes.func,
+    onHide: PropTypes.func,
 }
 
 export default connect()(withTranslation()(CenteredModal));

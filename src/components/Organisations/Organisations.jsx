@@ -5,6 +5,7 @@ import DataTable from "react-data-table-component";
 import CenteredModal from "../shared/CenteredModal";
 import {addOrganisation, fetchOrganisations} from "../../actions/organisation_actions"
 import {userRoleUtil} from "../../utils/userRoleUtil";
+import PropTypes from "prop-types";
 
 class Organisations extends React.Component {
 
@@ -129,6 +130,11 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+Organisations.propTypes = {
+    user: PropTypes.object,
+    organisations: PropTypes.object
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Organisations))

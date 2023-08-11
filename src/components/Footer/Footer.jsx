@@ -5,6 +5,7 @@ import WelshGov from "../../resources/Welsh_Government.png"
 import NISBLogo from "../../resources/NISBLogoWhite.png"
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
+import PropTypes from "prop-types";
 
 const VERSION = process.env.REACT_APP_VERSION
 
@@ -43,5 +44,9 @@ function mapStateToProps(state) {
 }
 
 const matchDispatchToProps = {}
+
+Footer.propTypes = {
+    fullscreen: PropTypes.bool,
+}
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Footer));

@@ -8,6 +8,7 @@ import {Routes} from "../../constants/routes";
 import DownloadBtn from "../shared/DownloadBtn";
 import axios from "axios";
 import {GET_FILE_BY_NAME} from "../../constants/api_paths";
+import PropTypes from "prop-types";
 
 
 class viewPDF extends React.Component {
@@ -124,6 +125,13 @@ function mapStateToProps(state) {
         datasets: state.datasets.data,
         selectedDataset: state.selectedDataset.data
     }
+}
+
+viewPDF.propTypes = {
+    selectedDatasetFiles: PropTypes.object,
+    selectedDatasetFile: PropTypes.number,
+    datasets: PropTypes.object,
+    selectedDataset: PropTypes.number
 }
 
 const matchDispatchToProps = {}

@@ -7,6 +7,7 @@ import {withTranslation} from "react-i18next";
 import {Routes} from "../../constants/routes";
 import history from '../../helpers/history';
 import md5 from "md5";
+import PropTypes from "prop-types";
 
 
 class AuthPage extends React.Component {
@@ -103,4 +104,8 @@ function mapStateToProps(state) {
 
 const matchDispatchToProps = {}
 
+
+AuthPage.propTypes = {
+    auth: PropTypes.any
+}
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(AuthPage));

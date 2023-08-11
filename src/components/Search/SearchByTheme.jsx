@@ -4,6 +4,7 @@ import {connect} from "react-redux";
 import CustomMultiSelect from "../shared/CustomMultiSelect";
 import {fetchDocuments, setThemeSearchTerm} from "../../actions/search_actions";
 import _ from "underscore";
+import PropTypes from "prop-types";
 
 class SearchByTheme extends React.Component {
     state = {
@@ -76,7 +77,7 @@ class SearchByTheme extends React.Component {
                 <br/>
                 <div className='form-group'>
                     <input type='text' className='form-control' value={this.state.themes}
-                           name='languages' onChange={this.onInputChange} required hidden/>
+                           name='languages' onChange={this.onInputChange} readOnly required hidden/>
                     <CustomMultiSelect options={this.themeOptions()}
                                        selectedValues={this.state.themes}
                                        onSelect={this.onSelect}
@@ -103,6 +104,10 @@ function mapStateToProps(state){
 }
 
 const matchDispatchToProps = {
+}
+
+SearchByTheme.propTypes = {
+    themes: PropTypes.object,
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(SearchByTheme));

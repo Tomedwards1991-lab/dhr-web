@@ -103,7 +103,7 @@ class App extends React.Component{
                             <RouteWrapper
                                 isPrivate ={true}
                                 path="*"
-                                component={NoMatch}
+                                component={Dashboard}
                             />
                         </Switch>
                     <Footer
