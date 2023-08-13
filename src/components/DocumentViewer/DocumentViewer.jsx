@@ -468,7 +468,7 @@ function mapStateToProps(state) {
 const matchDispatchToProps = {}
 
 DocumentViewer.propTypes = {
-    fullscreen: PropTypes.bool,
+    fullscreen: PropTypes.any,
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(DocumentViewer));
