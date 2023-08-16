@@ -17,7 +17,7 @@ class CenteredModal extends Component {
         let modelClassName = this.props.modelClassName ? this.props.modelClassName : ""
         let idBtnPrimary = this.props.idBtnPrimary ? this.props.idBtnPrimary : ""
         let idBtnSecondary = this.props.idBtnSecondary ? this.props.idBtnSecondary : ""
-        let showFooter = this.props.dialogClassName !== "symptom-dialog-success";
+        let showFooter = this.props.showFooter;
         if (!this.props.show) {
             return null;
         }
@@ -72,6 +72,7 @@ CenteredModal.propTypes = {
     dialogClassName: PropTypes.string,
     children: PropTypes.any,
     confirmBtnLabel: PropTypes.string,
+    showFooter: PropTypes.bool,
     confirmBtnClass: PropTypes.string,
     onCancel: PropTypes.func,
     onHide: PropTypes.func,
