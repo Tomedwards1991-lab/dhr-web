@@ -79,4 +79,3 @@ CenteredModal.propTypes = {
 }
 
 export default connect()(withTranslation()(CenteredModal));
-
