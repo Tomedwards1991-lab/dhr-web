@@ -46,7 +46,7 @@ function mapStateToProps(state) {
 const matchDispatchToProps = {}
 
 Footer.propTypes = {
-    fullscreen: PropTypes.bool,
+    fullscreen: PropTypes.object
 }
 
 export default connect(mapStateToProps, matchDispatchToProps)(withTranslation()(Footer));

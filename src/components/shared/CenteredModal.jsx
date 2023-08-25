@@ -17,11 +17,11 @@ class CenteredModal extends Component {
         let modelClassName = this.props.modelClassName ? this.props.modelClassName : ""
         let idBtnPrimary = this.props.idBtnPrimary ? this.props.idBtnPrimary : ""
         let idBtnSecondary = this.props.idBtnSecondary ? this.props.idBtnSecondary : ""
-        let showFooter = this.props.dialogClassName !== "symptom-dialog-success";
+        let showFooter = this.props.showFooter;
         if (!this.props.show) {
             return null;
         }
-        let showExtraBtn = this.props.idBtnExtra ;
+        let showExtraBtn = this.props.idBtnExtra;
         let idBtnExtra = this.props.idBtnExtra ? this.props.idBtnExtra : "";
         let titleClassName = this.props.titleClassName ? this.props.titleClassName : "modal-title h4";
         let bodyClassName = this.props.bodyClassName ? this.props.bodyClassName : "";
@@ -42,21 +42,21 @@ class CenteredModal extends Component {
                         </Modal.Title>
                         <h5>{this.props.body}</h5><br/>
                     </div>
-                        {this.props.children}
+                    {this.props.children}
                 </Modal.Body>
                 {showFooter && <Modal.Footer id={idFooter}>
-                    {showExtraBtn && 
-                    <Button id={idBtnExtra}
-                            onClick={this.props.onConfirm}>
-                        {this.props.extraBtnLabel ? this.props.extraBtnLabel : t('no_label')}
-                    </Button>}
+                    {showExtraBtn &&
+                        <Button id={idBtnExtra}
+                                onClick={this.props.onConfirm}>
+                            {this.props.extraBtnLabel ? this.props.extraBtnLabel : t('no_label')}
+                        </Button>}
                     {!primary && <Button id={idBtnPrimary}
-                            variant={this.props.confirmBtnClass ? this.props.confirmBtnClass : "primary"}
-                            onClick={this.props.onConfirm}>
+                                         variant={this.props.confirmBtnClass ? this.props.confirmBtnClass : "primary"}
+                                         onClick={this.props.onConfirm}>
                         {this.props.confirmBtnLabel ? this.props.confirmBtnLabel : t('confirm_btn_label')}
                     </Button>}
                     {!secondary && <Button id={idBtnSecondary} variant="secondary"
-                            onClick={this.props.onCancel ? this.props.onCancel : this.props.onHide}>
+                                           onClick={this.props.onCancel ? this.props.onCancel : this.props.onHide}>
                         {this.props.cancelBtnLabel ? this.props.cancelBtnLabel : t('close_btn_label')}
                     </Button>}
                 </Modal.Footer>}
@@ -65,17 +65,17 @@ class CenteredModal extends Component {
     }
 }
 
-SearchByTheme.propTypes = {
+CenteredModal.propTypes = {
     cancelBtnLabel: PropTypes.string,
     id: PropTypes.string,
     idFooter: PropTypes.string,
     dialogClassName: PropTypes.string,
     children: PropTypes.any,
     confirmBtnLabel: PropTypes.string,
+    showFooter: PropTypes.bool,
     confirmBtnClass: PropTypes.string,
     onCancel: PropTypes.func,
-    onHide: PropTypes.func,
+    onHide: PropTypes.func
 }
 
 export default connect()(withTranslation()(CenteredModal));
-
