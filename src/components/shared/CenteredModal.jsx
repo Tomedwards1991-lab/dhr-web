@@ -75,7 +75,7 @@ CenteredModal.propTypes = {
     showFooter: PropTypes.bool,
     confirmBtnClass: PropTypes.string,
     onCancel: PropTypes.func,
-    onHide: PropTypes.func,
+    onHide: PropTypes.func
 }
 
 export default connect()(withTranslation()(CenteredModal));
