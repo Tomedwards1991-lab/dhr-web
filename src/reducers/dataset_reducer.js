@@ -47,6 +47,7 @@ export function datasets(state = [], action) {
 export function datasetFiles(state = [], action){
     switch (action.type){
         case FETCH_DATASETS_FILES_SUCCESS: {
+            alert("AHH")
             return {...state, data: action.payload.data.result}
         }
         case FETCH_DATASETS_FILES_ERROR:{

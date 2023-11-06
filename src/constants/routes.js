@@ -1,6 +1,7 @@
 export const Routes = {
     LOGIN: "/login",
     DASHBOARD: "/",
+    RECOMMENDATIONS:"/recommendations",
     DATA_SETS: "/data-sets",
     ORGANISATIONS: "/organisations",
     GROUPS: "/groups",

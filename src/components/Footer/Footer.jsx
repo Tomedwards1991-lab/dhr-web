@@ -29,7 +29,7 @@ class Footer extends React.Component {
                      height="70px"
                      src={NISBLogo}
                      alt="NISB"/>
-                <span className={"ml-2"} style={{color: "#FFF"}}>Version : {VERSION}</span>
+                <div className={"ml-2"} style={{color: "#FFF"}}>Version : {VERSION}</div>
                 <LanguageSelector/>
             </div>
         )

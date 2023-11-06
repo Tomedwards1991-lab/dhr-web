@@ -23,6 +23,7 @@ import Register from "./components/Auth/Register";
 import DocumentViewer from "./components/DocumentViewer/DocumentViewer";
 import {connect} from "react-redux";
 import {withTranslation} from "react-i18next";
+import Recommendations from "./components/Recommendations/Recommendations";
 
 
 
@@ -61,6 +62,12 @@ class App extends React.Component{
                                 isPrivate ={true}
                                 path={Routes.VIEW_DATASET}
                                 component={DataSet}
+                            />
+
+                            <RouteWrapper
+                                isPrivate ={true}
+                                path={Routes.RECOMMENDATIONS}
+                                component={Recommendations}
                             />
 
                             <RouteWrapper
