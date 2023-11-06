@@ -213,12 +213,6 @@ class Recommendations extends React.Component {
                     </div>
                 </div>,
             },
-            {
-                name: t("date"),
-                selector: 'date',
-                sortable: false,
-                right: true,
-            },
         ];
 
         return (
