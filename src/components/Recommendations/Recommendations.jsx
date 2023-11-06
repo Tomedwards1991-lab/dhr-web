@@ -201,14 +201,14 @@ class Recommendations extends React.Component {
             {
                 name: t("title"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={ () => {this.selected(row.id)}}><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
+                cell: row => <div><div  style={{ fontWeight: 700 }}>{row.title}</div>{row.summary} </div>,
             },
             {
                 name: t("recommendations"),
                 sortable: false,
-                cell: row => <div style={{"cursor":"pointer", textDecoration:"underline"}} onClick={() => {this.selectedDoc(row.datasetId, row.id)}}>
+                cell: row => <div >
                    <br/>
-                    <div style={{fontWeight: 700}}>{row.recommendations}                       <br/>
+                    <div style={{"text-decoration": "none", fontWeight: 700}}>{row.recommendations}                       <br/>
                         <br/>
                     </div>
                 </div>,
