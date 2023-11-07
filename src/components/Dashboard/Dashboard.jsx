@@ -16,12 +16,6 @@ export const Dashboard = () => {
                 <div style={{"marginRight":"20px", "width": "400px"}}>
                     <DashboardTagCloud/>
                 </div>
-                <div style={{"marginRight":"20px", "width": "1020px", "height" : "1020px", "overflow" : "scroll"}}>
-                    <ThemeTagCloudDocuments/>
-                </div>
-
-                <div style={{ "height" : "100px"}}>
-                </div>
             </div>
         </>
     )
