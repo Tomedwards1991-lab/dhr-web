@@ -25,7 +25,7 @@
     "no_dataset_selected" : "No Dataset Selected",
     "description": "Description",
     "year": "Year",
-    "search": "Search",
+    "search": "Search Documents",
     "results": "Results",
     "theme_tag_cloud_passages": "Themes per number of passages",
     "theme_tag_cloud_documents": "Themes per number of documents",
@@ -77,7 +77,16 @@
     "previous": "< Previous Page",
     "tags": "Tags",
     "theme_tag_cloud": "Themes",
-    "recommendations": "Recommendations",
+    "recommendations": "Search Recommendations",
     "exit-full-screen": "Exit Full Screen",
-    "full-screen": "Enter Full Screen"
+    "full-screen": "Enter Full Screen",
+    "mhhrs": "MHHRs",
+    "dhrs": "DHRs",
+    "aprs": "APRs",
+    "cprs": "CPRs",
+    "document_downloads_this_week": "Document Downloads This Week",
+    "most_popular_document": "Most Popular Document",
+    "years_covered": "Years Covered In The Repository",
+    "most_recent_document": "Most Recent Document",
+    "number_of_users": "Number Of Users"
 }

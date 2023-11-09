@@ -26,16 +26,41 @@ class DashBoardStatsBox extends React.Component {
                 <br/>
                 <div className="row">
                     <div className="col-4">
-                        <h2> {this.props.stats.data.Datasets} </h2>
-                        <h3>{t("datasets")} </h3>
+                        <h2> 8 </h2>
+                        <h3>{t("mhhrs")} </h3>
                     </div>
                     <div className="col-4">
-                        <h2> {this.props.stats.data.Organisations} </h2>
-                        <h3> {t("organisations")}</h3>
+                        <h2> 16 </h2>
+                        <h3> {t("dhrs")}</h3>
                     </div>
                     <div className="col-4">
-                        <h2> {this.props.stats.data.Groups} </h2>
-                        <h3> {t("groups")}</h3>
+                        <h2> 23 </h2>
+                        <h3> {t("aprs")}</h3>
+                    </div>
+                    <div className="col-4">
+                        <h2> 17 </h2>
+                        <h3>{t("cprs")} </h3>
+                    </div>
+                    <div className="col-4">
+                        <h2> 72 </h2>
+                        <h3> {t("number_of_users")}</h3>
+                    </div>
+                    <div className="col-4">
+                        <h2> 30 </h2>
+                        <h3> {t("document_downloads_this_week")}</h3>
+                    </div>
+                    <div className="col-4">
+                        <h2> <div style={{"text-decoration": "underline"}}><div style={{"font-weight": "200", fontSize: "16px"}}>Basildon-2015-Anne.pdf</div></div> </h2>
+                        <h3>{t("most_popular_document")} </h3>
+                    </div>
+                    <div className="col-4">
+                        <h2> <div style={{"text-decoration": "underline"}}><div style={{"font-weight": "200", fontSize: "16px"}}>Barking-and-Dagenham-2013-AA.pdf</div></div> </h2>
+                        <h3>{t("most_recent_document")} </h3>
+
+                    </div>
+                    <div className="col-4">
+                        <h2> 2006 - 2021 </h2>
+                        <h3> {t("years_covered")}</h3>
                     </div>
                 </div>
             </div>

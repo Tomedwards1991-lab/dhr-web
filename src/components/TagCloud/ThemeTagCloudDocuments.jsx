@@ -27,7 +27,7 @@ class ThemeTagCloudDocuments extends React.Component {
 
 
         return (
-            <div  className="Login card" style={{"width" : "1000px", "textAlign": "center", "padding":"20px"}}>
+            <div  className="login card" style={{"width" : "1000px", "textAlign": "center", "padding":"20px"}}>
 
             </div>
         )

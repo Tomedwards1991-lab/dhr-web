@@ -43,8 +43,8 @@ class DashboardTagCloud extends React.Component {
         ]
 
         return (
-            <div  className="Login card" style={{"width" : "400px", "textAlign": "center", "padding":"20px"}}>
-                <h1>  {t("tag_cloud")}</h1>
+            <div  className="login card" style={{"width" : "400px", "textAlign": "center", "padding":"20px"}}>
+                <h1>  {t("documents")}</h1>
                 <TagCloud
                     minSize={12}
                     maxSize={35}
