@@ -71,11 +71,7 @@ class SearchByTheme extends React.Component {
 
     render(){
         const { t } = this.props;
-        return (
-            <div  className="card" style={{"width" : "100%", "textAlign": "center", "padding":"20px"}}>
-                <h1> {t("search_by_theme")}</h1>
-                <br/>
-                <div className='form-group'>
+        return (<div className='col-sm'>
                     <input type='text' className='form-control' value={this.state.themes}
                            name='languages' onChange={this.onInputChange} readOnly required hidden/>
                     <CustomMultiSelect options={this.themeOptions()}
@@ -92,7 +88,6 @@ class SearchByTheme extends React.Component {
                         {t('themes')}
                     </div>
                 </div>
-            </div>
         )
     }
 }

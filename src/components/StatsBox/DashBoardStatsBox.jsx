@@ -42,7 +42,7 @@ class DashBoardStatsBox extends React.Component {
                         <h3>{t("cprs")} </h3>
                     </div>
                     <div className="col-4">
-                        <h2> 72 </h2>
+                        <h2> 5 </h2>
                         <h3> {t("number_of_users")}</h3>
                     </div>
                     <div className="col-4">

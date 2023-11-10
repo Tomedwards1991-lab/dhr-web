@@ -243,6 +243,18 @@ class DocumentViewer extends React.Component {
                     }}>
                         {t("next")}
                     </button>
+                    &nbsp;
+                    <button disabled={this.state.pageNumber === 0} onClick={() => {
+                        this.prevPage()
+                    }}>
+                        {t("previous_theme_occurrence")}
+                    </button>
+                    &nbsp;
+                    <button disabled={this.state.pageNumber === this.pageCount()} onClick={() => {
+                        this.nextPage()
+                    }}>
+                        {t("next_theme_occurrence")}
+                    </button>
                     <div className="themes">
                         <br/>
                         <h4>Themes:</h4>

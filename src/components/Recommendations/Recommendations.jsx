@@ -217,9 +217,11 @@ class Recommendations extends React.Component {
 
         return (
             <div>
+                <div className={"card"}>
                     {this.state.tab === 1 &&<RecommendationSearch
                         setFilterValue = {this.setFilterValue}
                     />}
+                </div>
 
                 <br/>
 
