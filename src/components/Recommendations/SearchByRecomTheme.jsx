@@ -40,7 +40,7 @@ class SearchByRecomTheme extends React.Component {
             "aq" : 'Financial Issues',
             "ar" : 'Victim Support',
             "as" : 'CAMHS',
-            "at" : 'Alcohol Misuse',
+            "at" : 'Alcohol Misuse'
         };
 
 
