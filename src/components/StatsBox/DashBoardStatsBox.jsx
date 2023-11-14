@@ -26,7 +26,7 @@ class DashBoardStatsBox extends React.Component {
                 <br/>
                 <div className="row">
                     <div className="col-4">
-                        <h2> 8 </h2>
+                        <h2> 14 </h2>
                         <h3>{t("mhhrs")} </h3>
                     </div>
                     <div className="col-4">
@@ -34,11 +34,11 @@ class DashBoardStatsBox extends React.Component {
                         <h3> {t("dhrs")}</h3>
                     </div>
                     <div className="col-4">
-                        <h2> 23 </h2>
+                        <h2> 26 </h2>
                         <h3> {t("aprs")}</h3>
                     </div>
                     <div className="col-4">
-                        <h2> 17 </h2>
+                        <h2> 59 </h2>
                         <h3>{t("cprs")} </h3>
                     </div>
                     <div className="col-4">
