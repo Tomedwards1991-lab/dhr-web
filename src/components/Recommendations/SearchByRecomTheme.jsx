@@ -8,12 +8,13 @@ import PropTypes from "prop-types";
 
 class SearchByRecomTheme extends React.Component {
     state = {
-        themes : this.props.themes ? this.props.themes : []
+        themes: this.props.themes ? this.props.themes : []
     }
 
     updateThemeSearch = (fields) => {
         setThemeSearchTerm(fields)
-        _.throttle(fetchDocuments(fields).then(r => {}) ,100)
+        _.throttle(fetchDocuments(fields).then(r => {
+        }), 100)
     }
 
     themeOptions = () => {
@@ -23,24 +24,24 @@ class SearchByRecomTheme extends React.Component {
             'AR': 'Child Safeguarding',
             'HY': 'Mental Health Issues',
             'EU': 'Substance Misuse',
-            "aa" : 'Failures and Missed Opportunities',
-            "ab" : 'Reports, Assessments, etc',
-            "ac" : 'Perpetrator',
-            "ad" : 'Health Practicioners',
-            "af" : 'Substance Misuse',
-            "ag" : 'Domestic Violence',
-            "ah" : 'Safeguarding',
-            "aj" : 'Offending History',
-            "ak" : 'Social Services',
-            "al" : 'Educational Institutions',
-            "am" : 'Review Subject',
-            "an" : 'Vulnerabilities',
-            "ao" : 'Housing Concerns',
-            "ap" : 'Breakdown in Family Relationships',
-            "aq" : 'Financial Issues',
-            "ar" : 'Victim Support',
-            "as" : 'CAMHS',
-            "at" : 'Alcohol Misuse'
+            "aa": 'Failures and Missed Opportunities',
+            "ab": 'Reports, Assessments, etc',
+            "ac": 'Perpetrator',
+            "ad": 'Health Practicioners',
+            "af": 'Substance Misuse',
+            "ag": 'Domestic Violence',
+            "ah": 'Safeguarding',
+            "aj": 'Offending History',
+            "ak": 'Social Services',
+            "al": 'Educational Institutions',
+            "am": 'Review Subject',
+            "an": 'Vulnerabilities',
+            "ao": 'Housing Concerns',
+            "ap": 'Breakdown in Family Relationships',
+            "aq": 'Financial Issues',
+            "ar": 'Victim Support',
+            "as": 'CAMHS',
+            "at": 'Alcohol Misuse'
         };
 
 
@@ -65,41 +66,40 @@ class SearchByRecomTheme extends React.Component {
      */
     onRemove = (removedItem) => {
         let newList = this.state.themes.filter(l => l !== removedItem);
-        this.setState({themes :  newList});
-        this.updateThemeSearch({themes :  newList})
+        this.setState({themes: newList});
+        this.updateThemeSearch({themes: newList})
     }
 
-    render(){
-        const { t } = this.props;
+    render() {
+        const {t} = this.props;
         return (<div className='col-sm'>
-                    <input type='text' className='form-control' value={this.state.themes}
-                           name='languages' onChange={this.onInputChange} readOnly required hidden/>
-                    <CustomMultiSelect options={this.themeOptions()}
-                                       selectedValues={this.state.themes}
-                                       onSelect={this.onSelect}
-                                       onRemove={this.onRemove}
-                                       displayValue="text"
-                                       placeholder={t('themes')}
-                                       closeIcon='cancel'
-                                       avoidHighlightFirstOption={true}
-                                       isFieldValid={this.state.validLanguagesField}
-                                       formClass={this.state.formclass}/>
-                    <div className='invalid-feedback'>
-                        {t('themes')}
-                    </div>
+                <input type='text' className='form-control' value={this.state.themes}
+                       name='languages' onChange={this.onInputChange} readOnly required hidden/>
+                <CustomMultiSelect options={this.themeOptions()}
+                                   selectedValues={this.state.themes}
+                                   onSelect={this.onSelect}
+                                   onRemove={this.onRemove}
+                                   displayValue="text"
+                                   placeholder={t('themes')}
+                                   closeIcon='cancel'
+                                   avoidHighlightFirstOption={true}
+                                   isFieldValid={this.state.validLanguagesField}
+                                   formClass={this.state.formclass}/>
+                <div className='invalid-feedback'>
+                    {t('themes')}
                 </div>
+            </div>
         )
     }
 }
 
-function mapStateToProps(state){
+function mapStateToProps(state) {
     return {
         themes: state.search.themes
     }
 }
 
-const matchDispatchToProps = {
-}
+const matchDispatchToProps = {}
 
 SearchByRecomTheme.propTypes = {
     themes: PropTypes.object,

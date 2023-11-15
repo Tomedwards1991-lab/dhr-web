@@ -5,23 +5,22 @@ import {fetchDatasetStats} from "../../actions/dataset_actions";
 import PropTypes from "prop-types";
 
 class DashBoardStatsBox extends React.Component {
-    state = {
-
-    }
+    state = {}
 
     Organisations;
     Datasets;
     Groups;
 
     componentDidMount() {
-        fetchDatasetStats().then(r => {})
+        fetchDatasetStats().then(r => {
+        })
     }
 
-    render(){
+    render() {
 
-        const { t } = this.props;
+        const {t} = this.props;
         return (
-            <div  className="card" style={{"width" : "630px", "textAlign": "center", "padding":"20px"}}>
+            <div className="card" style={{"width": "630px", "textAlign": "center", "padding": "20px"}}>
                 <h1> {t("wsr_statistics")}</h1>
                 <br/>
                 <div className="row">
@@ -50,11 +49,20 @@ class DashBoardStatsBox extends React.Component {
                         <h3> {t("document_downloads_this_week")}</h3>
                     </div>
                     <div className="col-4">
-                        <h2> <div style={{"text-decoration": "underline"}}><div style={{"font-weight": "200", fontSize: "16px"}}>Basildon-2015-Anne.pdf</div></div> </h2>
+                        <h2>
+                            <div style={{"text-decoration": "underline"}}>
+                                <div style={{"font-weight": "200", fontSize: "16px"}}>Basildon-2015-Anne.pdf</div>
+                            </div>
+                        </h2>
                         <h3>{t("most_popular_document")} </h3>
                     </div>
                     <div className="col-4">
-                        <h2> <div style={{"text-decoration": "underline"}}><div style={{"font-weight": "200", fontSize: "16px"}}>Barking-and-Dagenham-2013-AA.pdf</div></div> </h2>
+                        <h2>
+                            <div style={{"text-decoration": "underline"}}>
+                                <div style={{"font-weight": "200", fontSize: "16px"}}>Barking-and-Dagenham-2013-AA.pdf
+                                </div>
+                            </div>
+                        </h2>
                         <h3>{t("most_recent_document")} </h3>
 
                     </div>
@@ -68,14 +76,13 @@ class DashBoardStatsBox extends React.Component {
     }
 }
 
-function mapStateToProps(state){
+function mapStateToProps(state) {
     return {
         stats: state.stats,
     }
 }
 
-const matchDispatchToProps = {
-}
+const matchDispatchToProps = {}
 
 DashBoardStatsBox.propTypes = {
     stats: PropTypes.any
