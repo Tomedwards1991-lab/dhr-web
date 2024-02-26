@@ -58,7 +58,7 @@ class AuthPage extends React.Component {
     render() {
         const {t} = this.props;
         return (
-            <div className="Login card">
+            <div className="login card">
                 <Form onSubmit={this.handleSubmit}>
                     <h2 style={{"textAlign": "center"}}>{t("login")}</h2>
                     <Form.Group size="lg"
@@ -80,11 +80,15 @@ class AuthPage extends React.Component {
                             onChange={(e) => this.setPassword(e.target.value)}
                         />
                     </Form.Group>
-                    <Button block size="lg"
-                            type="submit"
-                            onClick={this.handleLogin}>
-                        {t("login")}
-                    </Button>
+                    <br/>
+                    <div style={{textAlign:"center"}}>
+                        <Button block size="lg"
+                                type="submit"
+                                style={{"textAlign": "center"}}
+                                onClick={this.handleLogin}>
+                            {t("login")}
+                        </Button>
+                    </div>
                     <br/>
                     <br/>
                     {this.state.email === "" && this.props.auth.data !== undefined && this.props.auth.data.login === "LOGIN_ERROR" &&

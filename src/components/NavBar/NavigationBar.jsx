@@ -49,18 +49,8 @@ class NavigationBar extends React.Component {
                             </Nav.Item>
                             <Nav.Item>
                                 <Nav.Link onClick={() => {
-                                    history.push(Routes.DATA_SETS)
-                                }}>{t("datasets")} </Nav.Link>
-                            </Nav.Item>
-                            <Nav.Item>
-                                <Nav.Link onClick={() => {
-                                    history.push(Routes.ORGANISATIONS)
-                                }}>{t("organisations")} </Nav.Link>
-                            </Nav.Item>
-                            <Nav.Item>
-                                <Nav.Link onClick={() => {
-                                    history.push(Routes.GROUPS)
-                                }}>{t("groups")} </Nav.Link>
+                                    history.push(Routes.RECOMMENDATIONS)
+                                }}>{t("recommendations")} </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
                                 <Nav.Link onClick={() => {

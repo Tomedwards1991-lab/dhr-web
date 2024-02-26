@@ -94,7 +94,7 @@ class Register extends React.Component {
     render() {
         const {t} = this.props;
         return (
-            <div className="Login card">
+            <div className="login card">
                 <Form onSubmit={this.handleSubmit}>
                     <h2 style={{"textAlign": "center"}}>{t("register")}</h2>
                     <Form.Group size="lg"
@@ -125,6 +125,7 @@ class Register extends React.Component {
                             onChange={(e) => this.setPasswordConfirmation(e.target.value)}
                         />
                     </Form.Group>
+                    <br/>
                     <Button block size="lg"
                             type="submit"
                             onClick={this.handleRegister}>

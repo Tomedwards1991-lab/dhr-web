@@ -58,17 +58,17 @@ h5{
 }
 
 .btn-primary {
-  background-color: #be1621 !important;
-  border-color:#be1621 !important;
+  background-color: #fd397a !important;
+  border-color:#fd397a !important;
 
   &:hover{
-    background-color: darken(#be1621, 10%) !important;;
-    border-color: darken(#be1621, 10%) !important;;
+    background-color: darken(#fd397a, 10%) !important;;
+    border-color: darken(#fd397a, 10%) !important;;
   }
 
   &:target{
-    background-color: darken(#be1621, 50%) !important;;
-    border-color: darken(#be1621, 50%) !important;;
+    background-color: darken(#fd397a, 50%) !important;;
+    border-color: darken(#fd397a, 50%) !important;;
   }
 
 
@@ -121,11 +121,11 @@ h5{
 .pdf-container{
   height:1250px;
 }
-.Login {
+.login {
   padding: 60px 0;
 }
 
-.Login form {
+.login form {
   margin: 0 auto;
   max-width: 320px;
 }
@@ -148,7 +148,7 @@ h5{
 }
 
 .navbar{
-  background: linear-gradient(90deg, rgba(233,78,27,1) 35%, rgba(155,25,32,1) 100%);
+  background: #64234a;
 }
 
 .navbar-brand, .navbar-collapse, .navbar-nav .nav-link {
@@ -174,7 +174,7 @@ h5{
 .footer{
   margin-top: 1rem;
   padding: 1rem !important;
-  background: linear-gradient(90deg, rgba(233,78,27,1) 35%, rgba(155,25,32,1) 100%);
+  background: #64234a;
   position: fixed;
   bottom: 0;
   left: 0;

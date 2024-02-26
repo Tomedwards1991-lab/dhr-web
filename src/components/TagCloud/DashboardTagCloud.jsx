@@ -26,18 +26,40 @@ class DashboardTagCloud extends React.Component {
         )
     }
 
+
+
     render() {
         const {t} = this.props;
 
+        const data = [
+            {key: 'af', value: 'Police contact', count: 5 },
+            {key: 'sq', value: 'Aggression', count: 5 },
+            {key: 'ar', value: 'Child Safeguarding', count: 5 },
+            {key: 'hy', value: 'Mental Health Issues', count: 5 },
+            {key: 'eu', value: 'Substance Misuse', count: 5 },
+            {key: 'aa', value: 'Failures and Missed Opportunities', count: 5 },
+            {key: 'ab', value: 'File Reports, Assessments, etc', count: 5 },
+            {key: 'ac', value: 'Perpetrator', count: 5 },
+        ]
+
         return (
-            <div  className="Login card" style={{"width" : "400px", "textAlign": "center", "padding":"20px"}}>
-                <h1>  {t("tag_cloud")}</h1>
+            <div  className="login card" style={{"width" : "400px", "textAlign": "center", "padding":"20px"}}>
+                <h1>  {t("documents")}</h1>
                 <TagCloud
                     minSize={12}
                     maxSize={35}
                     tags={this.state.tagCloud}
                     onClick={tag =>  this.tagSelected(tag)}
                 />
+
+                <h1>  {t("theme_tag_cloud")}</h1>
+                <TagCloud
+                    minSize={12}
+                    maxSize={35}
+                    tags={data}
+                    onClick={tag =>  this.tagSelected(tag)}
+                />
+
             </div>
         )
     }

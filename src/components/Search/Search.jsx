@@ -38,7 +38,7 @@ class Search extends React.Component {
         }
 
         if(prevProps.documents !== this.props.documents){
-           this.filterDocumentsForThemeSearch()
+            this.filterDocumentsForThemeSearch()
         }
 
     }
@@ -172,8 +172,8 @@ class Search extends React.Component {
                 if(docThemes[i] === searchThemes[j]){
                     matches += 1
                 }
-                    total += 1
-                    noSearchThemes += 1
+                total += 1
+                noSearchThemes += 1
 
             }
         }
@@ -303,10 +303,10 @@ class Search extends React.Component {
         return (
             <div>
                 <div className={"card"}>
-                    <div style={{display:'inline-block'}}>
+                    {false && <div style={{display:'inline-block'}}>
                         <button className={this.state.tab === 1 ? "tab-button selected" : "tab-button" } onClick={()=>{this.setState({tab:1})}}>{t("search")}</button>
                         <button className={this.state.tab === 2 ? "tab-button selected" : "tab-button" }  style={{width:'50%'}} onClick={()=>{this.setState({tab:2})}}>{t("search_by_theme")}</button>
-                    </div>
+                    </div>}
 
                     {this.state.tab === 1 &&<DashBoardSearch
                         setFilterValue = {this.setFilterValue}
@@ -317,23 +317,25 @@ class Search extends React.Component {
                 </div>
                 <br/>
 
-                {this.state.tab === 1 && <div>
+                {false &&this.state.tab === 1 && <div>
                     <button className={this.state.subTab === 1 ? "tab-button selected" : "tab-button" } onClick={()=>{this.setState({subTab:1})}}>{t("datasets")}</button>
                     <button className={this.state.subTab === 2 ? "tab-button selected" : "tab-button" }  style={{width:'50%'}} onClick={()=>{this.setState({subTab:2})}}>{t("documents")}</button>
                 </div>}
 
 
-                {this.state.tab === 1 && this.state.subTab === 1 && <DataTable
+                {false && this.state.tab === 1 && this.state.subTab === 1 && <DataTable
                     title={t("found") + " " + this.props.datasets.length + " " + t("results") }
                     columns={columns}
                     data={this.props.datasets}
                 />}
-                {this.state.tab === 1 && this.state.subTab === 2 && <DataTable
+                {//{this.state.tab === 1 && this.state.subTab === 2 &&
+                }
+                {true && <DataTable
                     title={t("found") + " " + this.state.filteredDocumentsByName.length + " " + t("results") }
                     columns={documents}
                     data={this.state.filteredDocumentsByName}
                 />}
-                {this.state.tab === 2 && <DataTable
+                {false && this.state.tab === 2 && <DataTable
                     title={t("found") + " " + this.state.filteredDocumentsByTheme.length + " " + t("results") }
                     columns={dcolumns}
                     data={this.state.filteredDocumentsByTheme}
